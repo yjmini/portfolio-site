@@ -1,7 +1,7 @@
 THING project media attribution and modification notice
 
 Original work
-- Project: THING — Tendon-driven robot Hand with Intelligent Neural Grasp
+- Project: THING - Tendon-driven robot Hand with Intelligent Neural Grasp
 - Source repository: https://github.com/yjmini/THING
 - Rights holder: Copyright 2026 C103 Team
 - Repository license notice: Apache License 2.0

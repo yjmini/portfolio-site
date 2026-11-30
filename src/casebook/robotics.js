@@ -18,7 +18,7 @@ export default {
       response: '양쪽 경계를 따로 검사했습니다. −101 ms는 미래 명령으로, 301 ms는 만료 명령으로 거부됐고 −100 ms와 300 ms는 허용됐습니다.',
     },
     run: '명령 검증 코어 단위 테스트 34개 통과. 별도 시간 입력 5개에서 3개 허용, 2개 거부. 드라이버와 모터는 실행하지 않았습니다.',
-    source: 'THING-gitlab-main-clean/thing_ws/src/thing_control/test/test_command_guard_core.py · bfbc1d8',
+    source: 'THING-gitlab-main-clean/thing_ws/src/thing_control/test/test_command_guard_core.py (bfbc1d8)',
     extra: [{ image: `${assets}hand-archive.webp`, alt: '검은 배경에서 손가락을 편 흰색 THING 로봇 손의 프로젝트 영상 표지', caption: '프로젝트 영상의 원본 표지입니다. 손의 구조를 보여 주며, 이번 시간 경계 시험의 실기 사진은 아닙니다.' }],
   },
   'hydraulic-robot-rl': {
@@ -38,13 +38,13 @@ export default {
       response: '두 지표를 다른 축에 표시하고, 정책 파일의 입출력 확인도 별도 결과로 기록했습니다. 해당 로그와 정책이 같은 학습 실행에서 나왔다고 가정하지 않았습니다.',
     },
     run: '과거 학습 기록 1건을 재분석했습니다. CPU 추론은 입력 1×44 → 출력 1×12였습니다. 재학습, 물리 시뮬레이션, 실기 전진 시험은 하지 않았습니다.',
-    source: 'IsaacLab/logs/rsl_rl/armstrong_cart_flat/2025-10-14_14-12-55 · isaaclab_ws/export/policy_1104_1.pt',
+    source: 'IsaacLab/logs/rsl_rl/armstrong_cart_flat/2025-10-14_14-12-55, isaaclab_ws/export/policy_1104_1.pt',
   },
   'smart-assembly-transport': {
     image: `${assets}assembly-interlock.png`,
     alt: '발표자료의 조립 장치 사진과 손 감지 후 잠금, 부품 도착 차단, 관리자 해제 후 이송 단계 복귀 기록',
     caption: '왼쪽은 팀 발표자료의 조립 장치이고, 오른쪽은 같은 장비를 가동한 장면이 아니라 이벤트를 입력해 얻은 공정 상태입니다.',
-    overview: '컨베이어가 이동 중일 때 손 감지 이벤트가 들어오면, 이어서 들어온 부품 도착 이벤트를 어떻게 처리할까요? 주문·조립·배송 순서를 관리하는 상태 기계(FactoryFSM)에 이벤트를 직접 넣어 확인했습니다.',
+    overview: '컨베이어가 이동 중일 때 손 감지 이벤트가 들어오면, 이어서 들어온 부품 도착 이벤트를 어떻게 처리할까요? 주문, 조립, 배송 순서를 관리하는 상태 기계(FactoryFSM)에 이벤트를 직접 넣어 확인했습니다.',
     steps: [
       'B 목적지 주문과 이송 시작 이벤트를 차례로 넣어 이송 중 상태를 만들었습니다.',
       '손 감지 이벤트 다음에 부품 도착 이벤트를 넣고, 잠금 상태가 유지되는지 확인했습니다.',
@@ -57,7 +57,7 @@ export default {
       response: '잠금 중에는 부품 도착 입력이 EmergencyStopRequired 예외로 거부됐습니다. 관리자 해제 후 상태는 CONVEYOR_MOVING으로 돌아왔습니다.',
     },
     run: '공정 코어 테스트 6개 통과. 별도로 이벤트 5개를 재생해 잠금과 복귀를 확인했습니다. 반환된 명령은 장비에 보내지 않았습니다.',
-    source: 'yjmini/smart-assembly-transport · sem1_pjt_ws/src/mission_orchestrator/mission_orchestrator/fsm.py · 로컬 8e8d6b8 / 팀 발표자료 18쪽',
+    source: 'yjmini/smart-assembly-transport: sem1_pjt_ws/src/mission_orchestrator/mission_orchestrator/fsm.py, 로컬 8e8d6b8 / 팀 발표자료 18쪽',
   },
   'ros2-control-ui': {
     image: `${assets}ui-sync-labels.png`,
@@ -76,6 +76,6 @@ export default {
       response: '동일한 라벨을 연속 사용해 잔류 조건을 재현했습니다. 연결 끊김 처리나 전원 전환 전체를 시험한 것은 아니며, 이 리비전에서 문제가 수정됐다고 판단하지 않았습니다.',
     },
     run: '오프스크린 QLabel에서 표시 호출 3회와 상태 없는 타이머 호출 1회를 확인했습니다. 전체 패널, ROS 통신, 전원 조작은 실행하지 않았습니다.',
-    source: 'ui_ws/src/frontass_rqt/src/frontass_rqt/armstrong_control_panel_widget.py · 12c63fe',
+    source: 'ui_ws/src/frontass_rqt/src/frontass_rqt/armstrong_control_panel_widget.py (12c63fe)',
   },
 }

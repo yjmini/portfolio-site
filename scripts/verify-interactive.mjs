@@ -46,7 +46,7 @@ try {
     await page.getByRole('button', { name: '담당 역할', exact: true }).click()
     await expect(page.locator('.preview-description')).toHaveText(projects.find(p => p.slug === 'thing-robot-hand').role)
     await page.locator('.work-preview-image').click()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('THING · 7축 텐던 로봇 손')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('THING - 7축 텐던 로봇 손')
     await expect(page.locator('video').first()).toBeVisible()
     await page.goBack()
     await expect(page.locator('.studio-home')).toBeVisible()

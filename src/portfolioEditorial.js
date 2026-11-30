@@ -3,7 +3,7 @@ export const editorialProjects = [
   {
     slug: 'hydraulic-robot-rl',
     title: '유압식 고하중 로봇 PPO 제어',
-    period: '2025.08 — 2025.12',
+    period: '2025.08 - 2025.12',
     team: 'KAERI 인턴 개인 과제',
     role: '학습 환경 구성, 보상 설계, 로그 분석과 ROS2 배포 노드 구현',
     background: '유압식 로봇의 전진 동작을 강화학습으로 만들고 실제 장비에서도 적용할 수 있는지 확인하는 과제였습니다. 시뮬레이션의 보상 증가와 실기체의 움직임을 구분해 살폈습니다.',
@@ -50,8 +50,8 @@ export const editorialProjects = [
   },
   {
     slug: 'thing-robot-hand',
-    title: 'THING — 7축 텐던 로봇 손',
-    period: '2026.07 — 2026.08',
+    title: 'THING - 7축 텐던 로봇 손',
+    period: '2026.07 - 2026.08',
     team: '6인 팀: 하드웨어 2명, ROS 소프트웨어 3명, 웹 및 인프라 1명',
     role: 'ROS 소프트웨어 담당: 명령 중재, 입력 검사, 안전 상태 전이와 Motor Driver 통합',
     background: '사람의 손 자세를 텐던 로봇 손으로 모방하는 팀 프로젝트였습니다. 수동 조작과 원격 입력도 함께 다뤄야 해, 입력이 바뀌거나 끊겨도 모터 앞단에서 명령을 통제할 구조가 필요했습니다.',
@@ -99,7 +99,7 @@ export const editorialProjects = [
   {
     slug: 'go1-remote-inspection',
     title: 'Unitree Go1 원격 점검 시스템',
-    period: '2025.01 — 2025.05',
+    period: '2025.01 - 2025.05',
     team: '5인 졸업작품 팀',
     role: '원격 ROS 통신, SLAM 및 객체 인식 연동, Jetson과 GCS 연산 분리',
     background: '접근이 제한된 환경을 로봇으로 점검하기 위해 영상뿐 아니라 주변의 3D 지도와 객체 정보를 원격 조작자에게 전달하는 시스템을 만들었습니다.',
@@ -149,8 +149,8 @@ export const editorialProjects = [
 export const supportProjects = [
   {
     slug: 'smart-assembly-transport',
-    title: '스마트 조립·무인 운송 시스템',
-    period: '2026.05 — 2026.06',
+    title: '스마트 조립 및 무인 운송 시스템',
+    period: '2026.05 - 2026.06',
     role: 'ROS2 FSM 설계, 로봇과 웹 통합, Mock 실행 구조 구성',
     background: '음성 작업 지시부터 조립, 검사, 배송까지 여러 장비가 협업해야 했습니다. 장비가 모두 준비되지 않아도 전체 상태 흐름을 점검할 방법이 필요했습니다.',
     contributions: [
@@ -175,7 +175,7 @@ export const supportProjects = [
   {
     slug: 'hazardous-process-automation',
     title: '고위험 작업 로봇 공정 자동화',
-    period: '2025.07 — 2025.10',
+    period: '2025.07 - 2025.10',
     role: '공정 분해, MoveIt 경로 검토, SolidWorks 가이드 설계',
     background: '반복되는 위험 작업을 로봇 동작으로 바꾸기 위해 접근 경로뿐 아니라 작업물의 정렬과 고정 조건을 함께 검토했습니다.',
     contributions: [

@@ -26,7 +26,7 @@ test('copyright policy attributes THING team media and its Apache license', () =
 })
 
 test('copyright policy separates Smart Assembly source-code and team-media rights', () => {
-  const smartAssembly = copyrightPolicy.projectNotices.find((item) => item.project === '스마트 조립·무인 운송 시스템')
+  const smartAssembly = copyrightPolicy.projectNotices.find((item) => item.project === '스마트 조립 및 무인 운송 시스템')
   const notice = readFileSync(new URL('../public/assets/projects/smart-assembly/NOTICE.txt', import.meta.url), 'utf8')
 
   assert.ok(smartAssembly)

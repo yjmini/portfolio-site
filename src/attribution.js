@@ -1,5 +1,5 @@
 export const portfolioUrl = 'https://yjmini.github.io/portfolio-site/'
-export const attributionLine = `출처: 윤정민 포트폴리오 — ${portfolioUrl}`
+export const attributionLine = `출처: 윤정민 포트폴리오 - ${portfolioUrl}`
 
 export function appendSourceAttribution(text) {
   const value = String(text ?? '').trimEnd()

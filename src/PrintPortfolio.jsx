@@ -14,10 +14,10 @@ const totalPages = 2 + printProjects.length * 2 + 2
 const skillIconFiles = { ROS2: 'ros', Python: 'python', 'Isaac Lab': 'nvidia', PyTorch: 'pytorch', 'RTAB-Map': 'ros', YOLOv10: 'yolo', PyQt5: 'qt' }
 const projectNames = Object.fromEntries([...editorialProjects, ...supportProjects].map(project => [project.slug, project.title]))
 const educationActivities = [
-  { period: '2026.01 — 현재', title: 'SSAFY 15기 Embedded Robotics Track', organizer: '삼성 청년 SW·AI 아카데미', detail: 'C/C++, Python, Linux, ROS2 기반 로봇 프로젝트. 삼성 SW 역량 테스트 A형 취득.' },
-  { period: '2024.12 — 2025.02', title: '심층강화학습 윈터스쿨', organizer: '한국기술교육대학교', detail: 'Unity ML-Agents와 Hugging Face Deep RL Course 기반 학습 및 강화학습 구조 발표.' },
-  { period: '2023.03 — 2023.06', title: '군 SW·AI 역량강화 교육', organizer: '대한민국 육군', detail: 'Python, 데이터 분석, AI 기초 교육과 팀 프로젝트. 국방부 장관 명의 수료증.' },
-  { period: '2022.05 — 2022.12', title: '메타버스 아카데미 1기 · 콘텐츠 창작자 과정', organizer: '한국전파진흥협회', detail: '3ds Max, Unity, The Sandbox 기반 3D 에셋과 인터랙션 제작.' },
+  { period: '2026.01 - 현재', title: 'SSAFY 15기 Embedded Robotics Track', organizer: '삼성 청년 SW·AI 아카데미', detail: 'C/C++, Python, Linux, ROS2 기반 로봇 프로젝트. 삼성 SW 역량 테스트 A형 취득.' },
+  { period: '2024.12 - 2025.02', title: '심층강화학습 윈터스쿨', organizer: '한국기술교육대학교', detail: 'Unity ML-Agents와 Hugging Face Deep RL Course 기반 학습 및 강화학습 구조 발표.' },
+  { period: '2023.03 - 2023.06', title: '군 SW·AI 역량강화 교육', organizer: '대한민국 육군', detail: 'Python, 데이터 분석, AI 기초 교육과 팀 프로젝트. 국방부 장관 명의 수료증.' },
+  { period: '2022.05 - 2022.12', title: '메타버스 아카데미 1기 콘텐츠 창작자 과정', organizer: '한국전파진흥협회', detail: '3ds Max, Unity, The Sandbox 기반 3D 에셋과 인터랙션 제작.' },
 ]
 
 function PageFooter({ page }) {
@@ -54,8 +54,8 @@ function ProfilePage() {
       <div><dt>장비와 소프트웨어 통합</dt><dd>센서, 온보드 컴퓨터, 원격 화면을 연결하고 실제 장비에서 문제를 확인합니다.</dd></div>
     </dl></section>
     <section className="profile-background"><h3>학력 및 연구 경험</h3>
-      <div className="timeline-row"><time>2025.06 — 2025.12</time><div><strong>한국원자력연구원 로봇응용연구실 / 인턴연구원</strong><p>유압 로봇 강화학습, MoveIt 공정 자동화, PyQt5 로봇 제어 UI 개선</p></div></div>
-      <div className="timeline-row"><time>2020.03 — 2026.02</time><div><strong>한국기술교육대학교 컴퓨터공학부</strong><p>학사 졸업 / 학점 4.12 / 4.5</p></div></div>
+      <div className="timeline-row"><time>2025.06 - 2025.12</time><div><strong>한국원자력연구원 로봇응용연구실 / 인턴연구원</strong><p>유압 로봇 강화학습, MoveIt 공정 자동화, PyQt5 로봇 제어 UI 개선</p></div></div>
+      <div className="timeline-row"><time>2020.03 - 2026.02</time><div><strong>한국기술교육대학교 컴퓨터공학부</strong><p>학사 졸업 / 학점 4.12 / 4.5</p></div></div>
     </section>
     <section className="profile-education"><h3>교육 및 활동</h3>{educationActivities.map(item => <div className="timeline-row" key={item.title}><time>{item.period}</time><div><strong>{item.title}</strong><span className="organizer">{item.organizer}</span><p>{item.detail}</p></div></div>)}</section>
     <section className="profile-awards"><h3>수상</h3><RecognitionList items={awards} /></section>
@@ -161,7 +161,7 @@ export default function PrintPortfolio() {
     return () => { document.title = previousTitle; document.body.classList.remove('print-portfolio-active') }
   }, [])
   return <div className="print-portfolio-page">
-    <div className="portfolio-toolbar" role="region" aria-label="포트폴리오 인쇄 도구"><a href="#/resume"><ArrowLeft size={17} />포트폴리오 사이트</a><div><strong>A4 / {totalPages}페이지</strong><span>배경 그래픽 켜기 · 여백 없음 · 배율 100%</span></div><button type="button" data-print onClick={() => window.print()}><Printer size={17} />PDF로 인쇄</button></div>
+    <div className="portfolio-toolbar" role="region" aria-label="포트폴리오 인쇄 도구"><a href="#/resume"><ArrowLeft size={17} />포트폴리오 사이트</a><div><strong>A4 / {totalPages}페이지</strong><span>배경 그래픽 켜기, 여백 없음, 배율 100%</span></div><button type="button" data-print onClick={() => window.print()}><Printer size={17} />PDF로 인쇄</button></div>
     <main className="portfolio-document">
       <ProfilePage />
       <SkillsPage />

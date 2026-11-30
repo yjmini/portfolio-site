@@ -61,10 +61,10 @@ function Hero({paused}) {
       </motion.div>
       <motion.div className="kh-reveal" aria-hidden="true" style={paused?{}:{opacity}}><div className="kh-reveal-grid"/><div className="kh-secret"><span>THINK.</span><span>LEARN.</span><span>ACT.</span></div><span className="kh-reveal-caption">UNDER THE SURFACE / POLICY → ACTION</span></motion.div>
       <motion.div className="kh-outro" style={paused?{opacity:0}:{opacity:outroOpacity,y:outroY}} aria-hidden="true"><span>FROM SIMULATION</span><strong>INTO<br/><em>REALITY.</em></strong><p>학습한 정책을, 실제 움직임으로.</p></motion.div>
-      <div className="kh-side-note" aria-hidden="true">REINFORCEMENT LEARNING<br/>ROS2 · SIMULATION · CONTROL</div>
+      <div className="kh-side-note" aria-hidden="true">REINFORCEMENT LEARNING<br/>ROS2 / SIMULATION / CONTROL</div>
       <div className="kh-bottom">
         <div className="kh-intro"><p>로봇이 배우고,<br/>움직이는 방법을 만듭니다.</p><Magnetic className="kh-work-link" onClick={()=>jumpTo('kinetic-projects',paused)} disabledMotion={paused} aria-label="프로젝트 바로 보기">EXPLORE WORK <ArrowDown size={18}/></Magnetic></div>
-        <div className="kh-interaction"><span className="kh-hint">{stageState==='fallback'?'STATIC PREVIEW · 3D UNAVAILABLE':paused?'CHOOSE A SHAPE · MOTION IS OFF':'MOVE TO REVEAL · CLICK TO PULSE'}</span><div className="kh-mode-control" role="group" aria-label="입자 조형 모드">{['orbit','wave','grid'].map((m,i)=><button key={m} aria-label={m[0].toUpperCase()+m.slice(1)} aria-pressed={mode===m} disabled={stageState!=='ready'} onClick={()=>setMode(m)}><small aria-hidden="true">0{i+1}</small>{m[0].toUpperCase()+m.slice(1)}</button>)}</div></div>
+        <div className="kh-interaction"><span className="kh-hint">{stageState==='fallback'?'STATIC PREVIEW: 3D UNAVAILABLE':paused?'CHOOSE A SHAPE: MOTION IS OFF':'MOVE TO REVEAL, CLICK TO PULSE'}</span><div className="kh-mode-control" role="group" aria-label="입자 조형 모드">{['orbit','wave','grid'].map((m,i)=><button key={m} aria-label={m[0].toUpperCase()+m.slice(1)} aria-pressed={mode===m} disabled={stageState!=='ready'} onClick={()=>setMode(m)}><small aria-hidden="true">0{i+1}</small>{m[0].toUpperCase()+m.slice(1)}</button>)}</div></div>
         <div className="kh-scroll-mark"><span>SCROLL TO TRANSFORM</span><div><motion.i style={{scaleX:scrollYProgress}}/></div></div>
       </div>
     </div>
@@ -117,7 +117,7 @@ function Playground({paused}) {
   return <section className="kinetic-lab" id="kinetic-lab" aria-labelledby="kl-title">
     <div className="kl-heading"><div><p className="km-eyebrow">03 / A LITTLE HANDS-ON</p><h2 id="kl-title">LESS LOOKING.<br/><em>MORE PLAYING.</em></h2></div><p id="kl-help">키워드를 잡아 움직여 보세요.<br/>키보드로는 선택 후 방향키.</p></div>
     <div className="kl-bounds" ref={bounds}><div className="kl-backdrop" aria-hidden="true"><span>PLAY</span><span>GROUND</span></div><div className="kl-axis" aria-hidden="true"><i/><i/></div>{skills.map(s=><SkillChip key={`${s.name}-${reset}`} skill={s} bounds={bounds} paused={paused}/>)}<span className="kl-corner kl-tl"/><span className="kl-corner kl-tr"/><span className="kl-corner kl-bl"/><span className="kl-corner kl-br"/></div>
-    <div className="kl-footer"><span>TOOLS I BUILD WITH — NOT A STATIC LIST.</span><button onClick={()=>setReset(v=>v+1)} aria-label="플레이그라운드 초기화"><RotateCcw size={16}/>RESET PLAYGROUND</button></div>
+    <div className="kl-footer"><span>TOOLS I BUILD WITH - NOT A STATIC LIST.</span><button onClick={()=>setReset(v=>v+1)} aria-label="플레이그라운드 초기화"><RotateCcw size={16}/>RESET PLAYGROUND</button></div>
   </section>
 }
 

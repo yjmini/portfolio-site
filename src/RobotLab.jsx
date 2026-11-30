@@ -108,7 +108,7 @@ export default function RobotLab({ className = '' }) {
         <canvas ref={canvasRef} className={`robot-lab-canvas${ready ? ' robot-lab-canvas-ready' : ''}`} role="img" aria-label="금속 로봇 암 3D 모델. 아래 버튼과 관절 슬라이더로 조작할 수 있습니다." />
         {!ready && <div className="robot-lab-fallback">
           <StaticArm />
-          <p role="status">{status === 'loading' ? '3D 스터디 준비 중' : '정적 미리보기 · 이 환경에서는 3D를 표시할 수 없습니다.'}</p>
+          <p role="status">{status === 'loading' ? '3D 스터디 준비 중' : '정적 미리보기: 이 환경에서는 3D를 표시할 수 없습니다.'}</p>
         </div>}
         {ready && <>
           <span className="robot-lab-spec robot-lab-spec-bottom" aria-hidden="true">01 / FORM IN MOTION</span>
@@ -136,7 +136,7 @@ export default function RobotLab({ className = '' }) {
           <input id={sliderId} type="range" min="-90" max="90" step="1" value={angle} onChange={changeAngle} aria-describedby={hintId} aria-valuetext={`${angle}도`} />
           <output htmlFor={sliderId}>{angle > 0 ? '+' : ''}{angle}°</output>
         </div>
-        <p className="robot-lab-hint" id={hintId}>{reducedMotion ? '동작 줄이기 적용 · 슬라이더와 버튼으로 직접 탐색하세요.' : '드래그로 둘러보기 · 슬라이더로 관절 조작'}</p>
+        <p className="robot-lab-hint" id={hintId}>{reducedMotion ? '동작 줄이기 적용: 슬라이더와 버튼으로 직접 탐색하세요.' : '드래그로 둘러보기, 슬라이더로 관절 조작'}</p>
       </div>}
     </section>
   )

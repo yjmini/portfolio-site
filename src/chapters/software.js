@@ -15,7 +15,7 @@ export default {
           ['눈에 보이는 부분', '원본 기준 480×360', 'cover와 중앙 정렬로 계산한 영역이다. 캡처 해상도 측정값과 구분한다.'],
         ],
       },
-      source: 'yjmini/websocket_live_streaming · e247dd81 · client/src/App.vue (startScreenCapture, .stream-image) · 원본 서버·Chromium 수신 재현',
+      source: 'yjmini/websocket_live_streaming: e247dd81, client/src/App.vue (startScreenCapture, .stream-image), 원본 서버와 Chromium을 사용한 수신 재현',
     },
     {
       title: '송출을 멈추는 것과 소켓을 닫는 것은 다른 사건이다',
@@ -31,7 +31,7 @@ export default {
           ['연결만 종료', '1장', '다음 채팅은 도착했지만 마지막 프레임은 남았다.'],
         ],
       },
-      source: 'yjmini/websocket_live_streaming · e247dd81 · server/index.mjs (close), client/src/App.vue (onmessage, stopScreenCapture) · 91c92ad9 문서 변경',
+      source: 'yjmini/websocket_live_streaming: e247dd81, server/index.mjs (close), client/src/App.vue (onmessage, stopScreenCapture), 91c92ad9 문서 변경',
     },
   ],
   'langchain-todo': [
@@ -43,14 +43,14 @@ export default {
         '이번 비교에서는 Chromium에 원본 클라이언트 스크립트를 올리고 서버 응답만 같은 값으로 고정했다. 두 명령 뒤에도 목록은 두 개, 체크된 항목은 없었다. 이어서 실제로 있는 1번을 완료하자 하나가 체크됐다. 즉 성공 여부를 가르는 관찰값은 챗봇의 말투가 아니라 어느 번호의 상태가 변했는가다. 특히 ‘데이터베이스’는 화면 문구일 뿐이다. 삭제 분기가 바꾼 대상은 브라우저 메모리의 배열이다.',
       ],
       visual: {
-        caption: '초기 TASK-1·2에서 차례로 입력한 명령과 원본 UI의 결과',
+        caption: '초기 목록(TASK-1, TASK-2)에서 차례로 입력한 명령과 원본 UI의 결과',
         rows: [
-          ['99번 완료해', '목록 2개 · 완료 0개', '번호 검색에 실패해 오류를 표시했다.'],
-          ['99번 삭제해', '목록 2개 · 완료 0개', '삭제됐다고 표시했지만 두 항목 모두 남았다.'],
-          ['1번 완료해', '목록 2개 · 완료 1개', '존재하는 번호에서는 체크 상태까지 달라졌다.'],
+          ['99번 완료해', '목록 2개 중 완료 0개', '번호 검색에 실패해 오류를 표시했다.'],
+          ['99번 삭제해', '목록 2개 중 완료 0개', '삭제됐다고 표시했지만 두 항목 모두 남았다.'],
+          ['1번 완료해', '목록 2개 중 완료 1개', '존재하는 번호에서는 체크 상태까지 달라졌다.'],
         ],
       },
-      source: 'yjmini/Langchain_based_todolist · 1915ff19 · client/app.js (getChatResponse의 find·filter 분기, renderTodos) · 고정 응답으로 클라이언트만 재현',
+      source: 'yjmini/Langchain_based_todolist: 1915ff19, client/app.js (getChatResponse의 find와 filter 분기, renderTodos), 고정 응답으로 클라이언트만 재현',
     },
     {
       title: '채팅창에 답변 대신 JSON이 찍히는 경로',
@@ -67,7 +67,7 @@ export default {
           ['뒤따르는 [SYSTEM]', '로컬 처리 결과', '서버 객체가 아니라 사용자의 원문에서 번호와 명령어를 읽어 만든 문장이다.'],
         ],
       },
-      source: 'yjmini/Langchain_based_todolist · 1915ff19 · server/index.mjs (POST /api/v1/chat), client/app.js (replyText) · 9cb608c0 문서 변경',
+      source: 'yjmini/Langchain_based_todolist: 1915ff19, server/index.mjs (POST /api/v1/chat), client/app.js (replyText), 9cb608c0 문서 변경',
     },
   ],
   'langgraph-cuso': [
@@ -75,18 +75,18 @@ export default {
       title: '‘양파가 없어’와 ‘식초를 넣을까?’는 어디로 가나',
       kind: '두 버전의 의도 분류',
       paragraphs: [
-        '3월 31일의 CuSo에도 실수를 수습하거나 재료를 바꾸는 노드는 있었다. 다만 예제에서 ‘소금을 너무 많이 넣었어’가 수습 단계로 간 이유는 호출자가 이미 mistake라는 답을 입력에 적어 두었기 때문이다. 분류 함수 자체는 상태를 그대로 돌려줬다. 4월 1일에는 발화를 먼저 장보기·타이머·레시피로 나누고, 레시피 안에서 재료 대체나 실수 수습을 고르도록 바뀌었다. 모델의 분류 뒤에도 원문에 특정 표현이 있으면 결과를 덮어쓴다.',
+        '3월 31일의 CuSo에도 실수를 수습하거나 재료를 바꾸는 노드는 있었다. 다만 예제에서 ‘소금을 너무 많이 넣었어’가 수습 단계로 간 이유는 호출자가 이미 mistake라는 답을 입력에 적어 두었기 때문이다. 분류 함수 자체는 상태를 그대로 돌려줬다. 4월 1일에는 발화를 먼저 장보기, 타이머, 레시피로 나누고, 레시피 안에서 재료 대체나 실수 수습을 고르도록 바뀌었다. 모델의 분류 뒤에도 원문에 특정 표현이 있으면 결과를 덮어쓴다.',
         '두 버전의 분류 함수를 같은 문장으로 비교했다. 미리 의도를 지정하지 않았고, 모델을 부르는 자리에는 늘 qa라고 답하는 대역을 뒀다. 예전에는 세 문장 모두 기본값인 다음 단계 안내로 이어졌다. 새 버전은 ‘양파가 없어’를 재료 대체로 보냈지만, ‘식초를 넣을까?’까지 타이머로 보냈다. 시간 단위를 단어로 구별하지 않고 ‘초’라는 글자가 들어 있는지 보기 때문이다. 이 결과는 규칙이 모델 답보다 우선한다는 증거이지 음성 인식률이나 실제 모델 정확도 측정은 아니다.',
       ],
       visual: {
-        caption: '의도 힌트 없는 동일 문장 · 이전 분기 → 이후 분기',
+        caption: '의도 힌트 없는 동일 문장의 변경 전후 분기',
         rows: [
           ['양파가 없어', '단계 진행 → 재료 대체', '세부 분류에서 ‘없어’가 모델의 qa보다 우선한다.'],
           ['몇 분 더 끓일까?', '단계 진행 → 타이머', '‘분’이 있으면 질문인지 다시 묻지 않고 타이머로 보낸다.'],
           ['식초를 넣을까?', '단계 진행 → 타이머', '재료 이름 속 ‘초’도 같은 조건에 걸렸다.'],
         ],
       },
-      source: 'yjmini/LangGraph-CookingSupporter-CuSo · 46f6277e → d6a23911 · serverAI/main.py (macro_router_node, micro_router_node, 조건부 간선)',
+      source: 'yjmini/LangGraph-CookingSupporter-CuSo: 46f6277e → d6a23911, serverAI/main.py (macro_router_node, micro_router_node, 조건부 간선)',
     },
     {
       title: '부족한 양파를 어디에 기록하고, 무엇을 보고 대체법을 답할까',
@@ -103,7 +103,7 @@ export default {
           ['이후 장보기', '대화로 확인', '품목을 추출해 담았다고 답하지만 같은 메모 쓰기는 호출하지 않았다.'],
         ],
       },
-      source: 'yjmini/LangGraph-CookingSupporter-CuSo · 46f6277e → d6a23911 · serverAI/main.py (modify_recipe_node, shopping_node, AgentState.messages)',
+      source: 'yjmini/LangGraph-CookingSupporter-CuSo: 46f6277e → d6a23911, serverAI/main.py (modify_recipe_node, shopping_node, AgentState.messages)',
     },
   ],
   'early-software-projects': [
@@ -115,14 +115,14 @@ export default {
         '같은 80장을 네 명에게 번갈아 나눠 각자 20장을 고정하고, 수량표도 양쪽 모두 0에서 시작했다. 두 버전의 원본 출력 함수를 각각 두 번 호출하되 콘솔 확인 입력과 화면 지우기만 대체했다. 첫 사람의 0번 카드는 실제로 한 장인데 수정 전 첫 출력은 858993461장이었다. 두 번째 호출 뒤에는 내부 수량 합계도 각자 40장이 됐다. 수정 후에는 두 번 모두 0번 카드가 한 장이고 합계는 각자 20장이었다. 과거 실행 환경의 미초기화 값을 추측하지 않고도 표시 오류와 중복 집계를 따로 확인할 수 있다.',
       ],
       visual: {
-        caption: '배분을 다시 하지 않고 같은 손패를 두 번 확인한 결과 · 첫 호출 → 두 번째 호출',
+        caption: '배분을 다시 하지 않고 같은 손패를 두 번 확인한 결과(첫 호출과 두 번째 호출 비교)',
         rows: [
-          ['수정 전 · 1인당 합계', '20장 → 40장', '네 사람 모두 이전 집계에 같은 손패를 더했다.'],
-          ['수정 후 · 1인당 합계', '20장 → 20장', '집계할 때마다 13종의 수량을 먼저 비웠다.'],
+          ['수정 전 1인당 합계', '20장 → 40장', '네 사람 모두 이전 집계에 같은 손패를 더했다.'],
+          ['수정 후 1인당 합계', '20장 → 20장', '집계할 때마다 13종의 수량을 먼저 비웠다.'],
           ['첫 사람의 0번 카드', '858993461장 → 1장', '이 행은 첫 호출끼리의 전후 비교다. 실제 배분은 두 버전 모두 한 장이다.'],
         ],
       },
-      source: 'yjmini/The-Great-Dalmuti · remade-edits3 · f3c22f4e → 01390d41 · integrated_card의 print_card · GCC 함수 재현(전체 게임 아님)',
+      source: 'yjmini/The-Great-Dalmuti: remade-edits3, f3c22f4e → 01390d41, integrated_card의 print_card, GCC 함수 재현(전체 게임 아님)',
     },
     {
       title: 'CatsGo: 시작 버튼이 보일 때의 클릭도 길들이기로 셀까',
@@ -134,12 +134,12 @@ export default {
       visual: {
         caption: '초기 게이지 0, Start 활성, 왼쪽 버튼 눌림 1회로 고정한 코드 판독',
         rows: [
-          ['9월 21일 · 시작 버튼', '0 → 25', '버튼을 숨기는 함수는 있으나 게이지의 활성 상태 검사는 주석이다.'],
-          ['9월 27일 · 상태 검사', '0 → 0', 'Start가 활성인 동안에는 클릭 분기 안으로 들어가지 않는다.'],
-          ['9월 28일 · 정리본', '0 → 25', 'Scripts 폴더의 게이지는 다시 클릭만 검사한다.'],
+          ['9월 21일 시작 버튼', '0 → 25', '버튼을 숨기는 함수는 있으나 게이지의 활성 상태 검사는 주석이다.'],
+          ['9월 27일 상태 검사', '0 → 0', 'Start가 활성인 동안에는 클릭 분기 안으로 들어가지 않는다.'],
+          ['9월 28일 정리본', '0 → 25', 'Scripts 폴더의 게이지는 다시 클릭만 검사한다.'],
         ],
       },
-      source: 'yjmini/MTVS2022_CatsGo · 6c257a58 (Assets/Click.cs, Assets/HealthGauge.cs) → 16591783 (상태 조건) → c28b8d21 (Assets/Scripts/HealthGauge.cs)',
+      source: 'yjmini/MTVS2022_CatsGo: 6c257a58 (Assets/Click.cs, Assets/HealthGauge.cs) → 16591783 (상태 조건) → c28b8d21 (Assets/Scripts/HealthGauge.cs)',
     },
   ],
 };

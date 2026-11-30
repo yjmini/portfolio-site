@@ -11,7 +11,7 @@ const screens = [
 ]
 
 function Plate({ src, alt, eager = false }) {
-  return <a className="fc-plate" href={asset(src)} aria-label={`${alt} · 원본 보기`}>
+  return <a className="fc-plate" href={asset(src)} aria-label={`${alt} 원본 보기`}>
     <img src={asset(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"/>
     <span className="fc-enlarge"><Maximize2 size={15} aria-hidden="true"/>원본 보기</span>
   </a>
@@ -25,7 +25,7 @@ function SupplySequence() {
       <Plate src={`assets/case-ui/${file}.webp`} alt={`${title}: ${detail}`}/>
       <figcaption><small>0{index + 1}</small><b>{title}</b><span>{detail}</span></figcaption>
     </figure>)}</div>
-    <small className="fc-credit">KinderBot 앱 시나리오 캡처 · 준비 및 일부 누락 화면 발췌</small>
+    <small className="fc-credit">KinderBot 앱 시나리오 캡처: 준비 및 일부 누락 화면 발췌</small>
   </section>
 }
 
@@ -38,7 +38,7 @@ export default function FieldCase({ project, next }) {
     <header className="fc-heading"><p>{project.period} <span>/</span> {project.status}</p><h1>{project.title}</h1><p className="fc-deck">{project.tagline}</p></header>
     <div className="fc-opening">
       <figure className="fc-hero"><Plate src={main.src} alt={main.alt} eager/><figcaption>{main.caption}</figcaption></figure>
-      <aside><h2>맡은 일</h2><p>{project.role}</p><div>{project.stack.join(' · ')}</div></aside>
+      <aside><h2>맡은 일</h2><p>{project.role}</p><div>{project.stack.join(', ')}</div></aside>
     </div>
     <CaseMeasurements slug={project.slug}/>
     {!isCad && <SupplySequence/>}
@@ -47,7 +47,7 @@ export default function FieldCase({ project, next }) {
       <Plate src={g.src} alt={g.alt}/><figcaption>{g.caption}</figcaption>
     </figure>)}</div>}
     <section className="fc-section fc-story"><h2>{isCad ? '생성 뒤에 남는 일' : '어디까지 확인했나'}</h2><div><p>{project.result}</p>{isCad && <p>발표 시연에서 두 라이브러리를 겹쳐 보니 핀 패드는 일치했지만 다른 도형에는 차이가 남았습니다. 파일을 생성한 뒤에도 사람이 확인할 부분입니다.</p>}</div></section>
-    {!isCad && <a href={asset('assets/kinderbot-case/NOTICE.txt')} className="fc-credit">KinderBot 사진·화면 출처와 이용 안내</a>}
+    {!isCad && <a href={asset('assets/kinderbot-case/NOTICE.txt')} className="fc-credit">KinderBot 사진과 화면 출처와 이용 안내</a>}
     <a href={`#/projects/${next.slug}`} className="next-project"><span>다음 프로젝트</span><strong>{next.title}</strong><ArrowUpRight/></a>
   </div></main>
 }

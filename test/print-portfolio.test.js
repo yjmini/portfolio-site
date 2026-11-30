@@ -46,9 +46,9 @@ test('skill scope is backed by concrete implementation evidence instead of uncal
 test('corrected academic and education facts remain exact and chronological', () => {
   assert.match(source, /한국기술교육대학교 컴퓨터공학부/u)
   assert.match(source, /학점 4\.12 \/ 4\.5/u)
-  assert.match(source, /period: '2024\.12 — 2025\.02'[\s\S]*title: '심층강화학습 윈터스쿨'[\s\S]*organizer: '한국기술교육대학교'/u)
-  assert.match(source, /period: '2023\.03 — 2023\.06'[\s\S]*title: '군 SW·AI 역량강화 교육'[\s\S]*organizer: '대한민국 육군'/u)
-  assert.match(source, /title: '메타버스 아카데미 1기 · 콘텐츠 창작자 과정'[\s\S]*organizer: '한국전파진흥협회'/u)
+  assert.match(source, /period: '2024\.12 - 2025\.02'[\s\S]*title: '심층강화학습 윈터스쿨'[\s\S]*organizer: '한국기술교육대학교'/u)
+  assert.match(source, /period: '2023\.03 - 2023\.06'[\s\S]*title: '군 SW·AI 역량강화 교육'[\s\S]*organizer: '대한민국 육군'/u)
+  assert.match(source, /title: '메타버스 아카데미 1기 콘텐츠 창작자 과정'[\s\S]*organizer: '한국전파진흥협회'/u)
   assert.doesNotMatch(source, /삼성 청년 SW 아카데미|메카트로닉스공학부|학점 3\.62|한국로봇학회|KAIST 메타버스/u)
 })
 
@@ -56,7 +56,7 @@ test('official awards, qualifications and verified project facts are preserved',
   assert.ok(awards.some(([name]) => name === '삼성 청년 SW·AI 아카데미 공통프로젝트 우수상(1등)'))
   assert.deepEqual(certifications.find(([name]) => name === 'TOEIC Speaking'), ['TOEIC Speaking', 'IH'])
   assert.match(source, /className="recognition-list"/u)
-  assert.equal(projects.find(p => p.slug === 'smart-assembly-transport').period, '2026.05 — 2026.06')
+  assert.equal(projects.find(p => p.slug === 'smart-assembly-transport').period, '2026.05 - 2026.06')
   assert.equal(projects.find(p => p.slug === 'thing-robot-hand').links[0].href, 'https://github.com/yjmini/THING')
 })
 

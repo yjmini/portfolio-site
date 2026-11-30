@@ -223,7 +223,7 @@ function ThingProjectDetail({ project }) {
       <header className="thing-hero">
         <div className="thing-hero-copy">
           <div className="detail-meta"><b>{project.year}</b><i/>{project.period}<i/>{project.status}</div>
-          <Eyebrow>Human-mimetic hand · control & safety</Eyebrow>
+          <Eyebrow>Human-mimetic hand: control & safety</Eyebrow>
           <h1>{project.title}</h1>
           <p className="detail-lead">{project.summary}</p>
           <div className="detail-links">
@@ -267,7 +267,7 @@ function ThingProjectDetail({ project }) {
       </section>
 
       <section className="thing-section thing-pipeline-section">
-        <div className="thing-section-head"><div><Eyebrow>Control pipeline</Eyebrow><h2>Perception에서<br/>safe actuation까지.</h2></div><p>Vision 출력은 유지하고, 제어 계층에서 명령의 소유권·유효성·안전 상태를 단계별로 검증했습니다.</p></div>
+        <div className="thing-section-head"><div><Eyebrow>Control pipeline</Eyebrow><h2>Perception에서<br/>safe actuation까지.</h2></div><p>Vision 출력은 유지하고, 제어 계층에서 명령의 소유권, 유효성, 안전 상태를 단계별로 검증했습니다.</p></div>
         <ol className="thing-pipeline">
           {project.pipeline.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}
         </ol>
@@ -279,7 +279,7 @@ function ThingProjectDetail({ project }) {
       </section>
 
       <aside className="thing-license" aria-label="THING 공동 프로젝트 미디어 출처">
-        <div><span>Shared project material</span><strong>{project.repository.notice} · {project.repository.license}</strong><p>이 페이지의 THING 시연 영상과 제작·시험 이미지는 팀 공동 산출물입니다. 정민님의 제어·안전 담당 범위를 설명하며 팀 출처와 저장소 라이선스를 우선 적용합니다.</p></div>
+        <div><span>Shared project material</span><strong>{project.repository.notice} / {project.repository.license}</strong><p>이 페이지의 THING 시연 영상과 제작 및 시험 이미지는 팀 공동 산출물입니다. 정민님의 제어 및 안전 담당 범위를 설명하며 팀 출처와 저장소 라이선스를 우선 적용합니다.</p></div>
         <nav><Link to={project.repository.href}>THING repository <ArrowUpRight size={14}/></Link><Link to={project.repository.licenseHref}>Team license <ArrowUpRight size={14}/></Link><a href={publicAsset('assets/projects/thing/LICENSE.txt')} target="_blank" rel="noreferrer">Apache-2.0 copy <ArrowUpRight size={14}/></a><a href={publicAsset('assets/projects/thing/NOTICE.txt')} target="_blank" rel="noreferrer">Media notice <ArrowUpRight size={14}/></a></nav>
       </aside>
 
@@ -312,7 +312,7 @@ function WorkPage() {
   return <main id="main-content" tabIndex="-1" className="page-standard page-enter"><div className="container">
     <Eyebrow>Work</Eyebrow><h1 className="page-title">학습한 것을<br/>실제 시스템으로.</h1><p className="page-lead">로봇 연구, 팀 프로젝트, 집중 교육을 거치며 모델 성능과 현장 동작 사이의 간극을 좁혀 왔습니다.</p>
     <div className="timeline-list">{experience.map((item, i) => <Reveal key={item.period} delay={i*.05} className="timeline-row"><div className="timeline-meta"><div>{item.current && <span className="timeline-dot"/>}{item.period}</div><small>{item.location}</small></div><div><h2>{item.role} <span>@ {item.place}</span></h2><p>{item.summary}</p><ul>{item.bullets.map(b => <li key={b}>{b}</li>)}</ul></div></Reveal>)}</div>
-    <div className="education-grid"><section><Eyebrow>Education</Eyebrow><h2>한국기술교육대학교 컴퓨터공학부</h2><p className="education-meta">2020.03 — 2026.02 · GPA 4.12 / 4.5</p><ul className="dash-list"><li>컴퓨터공학 전공</li><li>심층강화학습 윈터스쿨</li><li>졸업연구작품 우수상</li></ul></section>
+    <div className="education-grid"><section><Eyebrow>Education</Eyebrow><h2>한국기술교육대학교 컴퓨터공학부</h2><p className="education-meta">2020.03 - 2026.02, GPA 4.12 / 4.5</p><ul className="dash-list"><li>컴퓨터공학 전공</li><li>심층강화학습 윈터스쿨</li><li>졸업연구작품 우수상</li></ul></section>
       <section><Eyebrow>Recognition</Eyebrow><div className="recognition-list">{awards.map(([name, meta]) => <div key={name}><span>{name}</span><small>{meta}</small></div>)}</div><Eyebrow>Certifications</Eyebrow><div className="recognition-list">{certifications.map(([name, meta]) => <div key={name}><span>{name}</span><small>{meta}</small></div>)}</div></section></div>
   </div></main>
 }
@@ -323,7 +323,7 @@ function AboutPage() {
       <dl className="facts"><div><dt>Based</dt><dd>Gwangju, Korea</dd></div><div><dt>Focus</dt><dd>Robot software</dd></div><div><dt>Languages</dt><dd>Korean / English</dd></div><div><dt>GitHub</dt><dd><Link to={profile.github}>@yjmini</Link></dd></div></dl></aside>
       <article className="about-story"><h1>로봇이 <em>왜 멈췄는지</em><br/>설명할 수 있게 만듭니다.</h1>
         <div className="story"><p>저는 새로운 모델을 붙이는 것보다, 그 모델이 센서 입력과 제어 명령 사이에서 어떻게 동작하는지 끝까지 확인하는 일을 좋아합니다. PPO 정책이 제자리에서 보상을 얻었을 때는 reward 항목을 분리했고, 원격 로봇의 화면이 멈췄을 때는 네트워크부터 ROS topic, 시각화까지 계층별로 좁혔습니다.</p><p>그래서 제 프로젝트에는 늘 실행 흐름이 있습니다. 입력과 출력, 상태 전이, 실패 조건을 먼저 적고 Mock에서 검증한 뒤 실장비로 옮깁니다. <em>기능을 만들었다는 말보다 재현 가능한 확인 절차</em>를 남기는 로봇 소프트웨어 엔지니어가 되고자 합니다.</p></div>
-        <div className="now"><Eyebrow>Now</Eyebrow><ul><li>THING 로봇 손 제어·안전 계층 통합 경험 정리</li><li>Isaac Sim/Lab과 휴머노이드 강화학습 학습</li><li>C++/Python 로봇 소프트웨어 역량 강화</li></ul></div>
+        <div className="now"><Eyebrow>Now</Eyebrow><ul><li>THING 로봇 손 제어 및 안전 계층 통합 경험 정리</li><li>Isaac Sim/Lab과 휴머노이드 강화학습 학습</li><li>C++/Python 로봇 소프트웨어 역량 강화</li></ul></div>
       </article></div>
     <section className="tools-section"><Eyebrow>Tools</Eyebrow><div className="tools-grid">{toolGroups.map(g => <div key={g.name}><h3><span/>{g.name}</h3><div className="tool-chips">{g.tools.map(t => <span key={t}>{t}</span>)}</div></div>)}</div></section>
   </div></main>
@@ -354,7 +354,7 @@ function ContactPage() {
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
   }
   return <main id="main-content" tabIndex="-1" className="contact-page page-enter"><div className="container"><Eyebrow>Contact</Eyebrow><h1>연락처</h1>
-    <div className="contact-grid"><div><p className="contact-copy">로봇 소프트웨어, 강화학습 시뮬레이션, 비전·센서 통합에 관해 이야기하고 싶다면 편하게 연락해 주세요.</p><Link to={`mailto:${profile.email}`} className="email-link"><Mail size={22}/>{profile.email}</Link>
+    <div className="contact-grid"><div><p className="contact-copy">로봇 소프트웨어, 강화학습 시뮬레이션, 비전 및 센서 통합에 관해 이야기하고 싶다면 편하게 연락해 주세요.</p><Link to={`mailto:${profile.email}`} className="email-link"><Mail size={22}/>{profile.email}</Link>
       <div className="social-list"><Link to={profile.github}><Github size={17}/>GitHub <ArrowUpRight size={14}/></Link><span><MapPin size={17}/>{profile.location}</span></div>
       <div className="contact-bot" aria-hidden="true"><span className="antenna"/><span className="bot-eye left"/><span className="bot-eye right"/><span className="bot-base"/></div>
     </div>
@@ -372,7 +372,7 @@ function RightsNotice({ item }) {
   const label = item.project ?? item.asset
   return <article>
     <strong>{label}</strong>
-    <span>{item.rightsHolder} · {item.license}</span>
+    <span>{item.rightsHolder} / {item.license}</span>
     <p>{item.note}</p>
     <nav aria-label={`${label} 출처 및 이용 조건`}>
       <Link to={item.source}>Source <ArrowUpRight size={13}/></Link>
@@ -391,9 +391,9 @@ function CopyrightPage() {
       </header>
 
       <article className="legal-content" aria-label="포트폴리오 콘텐츠 이용 조건">
-        <section className="legal-section legal-section-allow"><div><span>01</span><h2>허용 범위</h2></div><div><p>별도 표시가 없는 정민님의 글·편집 구성·그래픽·사진·영상은 저작권의 보호를 받습니다.</p><ul>{copyrightPolicy.permissions.map(item => <li key={item}>{item}</li>)}</ul></div></section>
+        <section className="legal-section legal-section-allow"><div><span>01</span><h2>허용 범위</h2></div><div><p>별도 표시가 없는 정민님의 글, 편집 구성, 그래픽, 사진, 영상은 저작권의 보호를 받습니다.</p><ul>{copyrightPolicy.permissions.map(item => <li key={item}>{item}</li>)}</ul></div></section>
         <section className="legal-section"><div><span>02</span><h2>사전 허락이 필요한 이용</h2></div><div><p>관련 법령이나 별도 라이선스가 허용하는 경우를 제외하면 아래 이용에는 사전 허락이 필요합니다.</p><ul>{copyrightPolicy.restrictions.map(item => <li key={item}>{item}</li>)}</ul></div></section>
-        <section className="legal-section"><div><span>03</span><h2>자동 수집·AI 이용 금지</h2></div><div><p>사람이 직접 열람하는 범위를 넘어선 자동 접근과 데이터 이용에 대한 권리를 명시적으로 유보합니다.</p><ul>{copyrightPolicy.automatedAccess.map(item => <li key={item}>{item}</li>)}</ul></div></section>
+        <section className="legal-section"><div><span>03</span><h2>자동 수집 및 AI 이용 금지</h2></div><div><p>사람이 직접 열람하는 범위를 넘어선 자동 접근과 데이터 이용에 대한 권리를 명시적으로 유보합니다.</p><ul>{copyrightPolicy.automatedAccess.map(item => <li key={item}>{item}</li>)}</ul></div></section>
         <section className="legal-section legal-attribution"><div><span>04</span><h2>허가된 이용의 출처 표시</h2></div><div><p>{copyrightPolicy.attribution.required}</p><p className="attribution-format">{copyrightPolicy.attribution.format}</p><p>{copyrightPolicy.attribution.warning}</p></div></section>
         <section className="legal-section"><div><span>05</span><h2>별도 라이선스와 공동 권리</h2></div><div><p>{copyrightPolicy.separateLicenses}</p><div className="project-notices">{[...copyrightPolicy.projectNotices, ...copyrightPolicy.assetNotices].map(item => <RightsNotice key={item.project ?? item.asset} item={item}/>)}</div></div></section>
         <section className="legal-section legal-contact"><div><span>06</span><h2>이용 문의</h2></div><div><p>{copyrightPolicy.contact}</p><CTA to={`mailto:${copyrightPolicy.email}`}>이용 문의</CTA></div></section>
@@ -404,7 +404,7 @@ function CopyrightPage() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="container"><div className="footer-top"><div><Link to="/" className="logo">jeongmin<span>.</span>yoon</Link><p>{profile.location}</p></div><nav aria-label="하단 메뉴"><Link to="/projects">Projects</Link><Link to="/work">Work</Link><Link to="/about">About</Link><Link to="/copyright">Copyright</Link></nav><div className="footer-social"><Link to={profile.github}>GitHub</Link><Link to={`mailto:${profile.email}`}>Email</Link></div></div><div className="footer-bottom"><span>{copyrightPolicy.notice}</span><span>Built with React · Deployed on GitHub Pages</span></div></div></footer>
+  return <footer className="site-footer"><div className="container"><div className="footer-top"><div><Link to="/" className="logo">jeongmin<span>.</span>yoon</Link><p>{profile.location}</p></div><nav aria-label="하단 메뉴"><Link to="/projects">Projects</Link><Link to="/work">Work</Link><Link to="/about">About</Link><Link to="/copyright">Copyright</Link></nav><div className="footer-social"><Link to={profile.github}>GitHub</Link><Link to={`mailto:${profile.email}`}>Email</Link></div></div><div className="footer-bottom"><span>{copyrightPolicy.notice}</span><span>Built with React / Deployed on GitHub Pages</span></div></div></footer>
 }
 
 function App() {

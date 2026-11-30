@@ -1,9 +1,9 @@
-YOON JEONGMIN PORTFOLIO — COPYRIGHT AND SOURCE NOTICE
+YOON JEONGMIN PORTFOLIO - COPYRIGHT AND SOURCE NOTICE
 
 © 2026 Yoon Jeongmin. All rights reserved except where a separate license applies.
 
 Canonical source
-출처: 윤정민 포트폴리오 — https://yjmini.github.io/portfolio-site/
+출처: 윤정민 포트폴리오 - https://yjmini.github.io/portfolio-site/
 
 The original writing, editorial arrangement, visual design, graphics, photographs, videos, and portfolio-specific presentation owned by Yoon Jeongmin may not be copied, republished, mirrored, redistributed, modified, used for AI or machine-learning datasets, or used commercially without prior written permission.
 

@@ -1,16 +1,16 @@
 const base = 'assets/kinderbot-case/'
 const slug = 'kinderbot'
-const title = 'KinderBot · 유치원 교사 보조 로봇'
+const title = 'KinderBot - 유치원 교사 보조 로봇'
 const period = '2026년 SSAFY 특화프로젝트'
-const role = 'Isaac Sim 교실·로봇 환경, 시연 데이터 변환, 교사용 웹 개발'
+const role = 'Isaac Sim 교실과 로봇 환경, 시연 데이터 변환, 교사용 웹 개발'
 const stack = ['Isaac Sim', 'ROS2', 'LeRobot', 'Python', 'React', 'TypeScript']
 const award = '삼성 청년 SW·AI 아카데미 특화프로젝트 우수상(1등)'
 const teamResult = `팀은 ${award}을 받았습니다.`
 const realDemoArchive = '팀이 보관한 실물 로봇팔 원격조작 시연은 중복을 제외하면 421회입니다. 총 306,875프레임으로, 초당 30프레임 기준 약 2.8시간입니다.'
 const classroom = { src: `${base}classroom.webp`, alt: 'Isaac Sim 교실에 놓인 수납장과 활동 테이블', caption: '교구를 수집하고 배치하는 가상 교실' }
 const arm = { src: `${base}sim-arm.webp`, alt: '노란색 모의 로봇팔 옆에 놓인 토마토와 생선 모양 교구', caption: 'Isaac Sim 로봇팔과 교구' }
-const items = { src: `${base}item-status.webp`, alt: '토마토·생선·포도의 수집 수량과 배치 수량을 따로 표시한 교사용 화면', caption: '교구별 수집·배치 현황' }
-const bench = { src: `${base}bench-arm.webp`, alt: '실험대의 흰색 로봇팔과 상자에 담긴 토마토·생선 교구', caption: '팀 실물 시연: 탁상 로봇팔의 집기·배치' }
+const items = { src: `${base}item-status.webp`, alt: '토마토, 생선, 포도의 수집 수량과 배치 수량을 따로 표시한 교사용 화면', caption: '교구별 수집 및 배치 현황' }
+const bench = { src: `${base}bench-arm.webp`, alt: '실험대의 흰색 로봇팔과 상자에 담긴 토마토와 생선 교구', caption: '팀 실물 시연: 탁상 로봇팔의 집기와 배치' }
 const cases = [
   {
     title: '바퀴는 도는데 차체가 멈춘 이유',
@@ -36,16 +36,16 @@ export const kinderbotProject = {
   image: arm.src, imagePosition: 'center', printImage: arm.src,
   printGallery: [arm, classroom, items, bench], evidence: [classroom, items, bench],
   status: 'SSAFY 6인 팀 프로젝트', featured: true, private: true, links: [],
-  metrics: [{ value: 'Isaac Sim', label: '교실 주행·배치' }, { value: '1등', label: '특화프로젝트 팀 수상' }],
+  metrics: [{ value: 'Isaac Sim', label: '교실 주행 및 배치' }, { value: '1등', label: '특화프로젝트 팀 수상' }],
   problem: '교사가 알고 싶은 것은 로봇이 몇 개를 집었는지가 아니라 수업을 시작해도 되는지였습니다. 선반에서 마지막 교구를 집은 뒤에도 테이블까지의 이동과 배치가 남았습니다.',
   decision: cases[1].action,
-  result: `팀은 전체 수집·배치 과정을 시뮬레이션에서, 상자에서 교구를 집어 놓는 동작을 실물 로봇팔로 시연했습니다. ${realDemoArchive} ${teamResult}`,
-  highlights: ['바퀴·바닥 충돌 설정을 고쳐 가상 복도 주행 복구', '원격 조작으로 기록한 시연을 LeRobot 데이터 형식으로 변환', '시간표 기반 AI 제안은 교사가 확인한 뒤에만 작업으로 전환'],
+  result: `팀은 전체 수집 및 배치 과정을 시뮬레이션에서, 상자에서 교구를 집어 놓는 동작을 실물 로봇팔로 시연했습니다. ${realDemoArchive} ${teamResult}`,
+  highlights: ['바퀴와 바닥 사이의 충돌 설정을 고쳐 가상 복도 주행 복구', '원격 조작으로 기록한 시연을 LeRobot 데이터 형식으로 변환', '시간표 기반 AI 제안은 교사가 확인한 뒤에만 작업으로 전환'],
 }
 
 // PrintPortfolio.jsx consumes this via portfolioEditorial.js → editorialProjects.
 export const kinderbotEditorial = {
-  slug, title, period, role, stack, team: '6인 팀 · 시뮬레이션, 자율주행, 모방학습, 시스템 통합',
+  slug, title, period, role, stack, team: '6인 팀: 시뮬레이션, 자율주행, 모방학습, 시스템 통합',
   background: '수업 준비에는 교구를 찾는 일과 제자리에 가져다 놓는 일이 모두 필요합니다. 팀은 교사가 놀이를 고르면 이 두 작업을 이어서 수행하는 로봇을 만들었습니다.',
   goal: '가상 교실에서 수집부터 배치까지 시험하고 교사가 웹에서 남은 작업을 확인할 수 있도록 했습니다.',
   features: ['시간표에 맞춘 준비물 제안과 교사 확인', '가상 교실에서 선반 순회와 교구 배치', '품목별 준비 상태 확인'],

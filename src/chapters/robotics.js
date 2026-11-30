@@ -11,12 +11,12 @@ export default {
       visual: {
         caption: '정지 전후에 같은 손 자세가 들어와도 판정이 다른 이유',
         rows: [
-          ['정상 모방', '현재 제어권', 'Manager가 입력을 선택하면 Guard가 출처·시각·순서·축 값을 확인합니다.'],
+          ['정상 모방', '현재 제어권', 'Manager가 입력을 선택하면 Guard가 출처, 시각, 순서, 축 값을 확인합니다.'],
           ['정지 직후', '이전 제어권 차단', '늦게 도착한 활성 상태만으로는 정지를 풀지 않습니다.'],
           ['다시 시작', '제어권 해제 후 재획득', 'Guard는 이전 실행과 구분되는 전환을 본 뒤 새 명령을 검사합니다.'],
         ],
       },
-      source: 'THING 보관본 bfbc1d8 · thing_control/test/test_command_guard_core.py (test_stop_latch_rejects_queued_commands_until_new_disabled_to_active_cycle) · portfolioEditorial.js의 THING 담당 범위와 STOP 통합 기록',
+      source: 'THING 보관본 bfbc1d8, thing_control/test/test_command_guard_core.py (test_stop_latch_rejects_queued_commands_until_new_disabled_to_active_cycle), portfolioEditorial.js의 THING 담당 범위와 STOP 통합 기록',
     },
     {
       title: '같은 검지 움직임을 모방 모드에서만 받아들인 이유',
@@ -29,12 +29,12 @@ export default {
       visual: {
         caption: '정규화한 검지 값 0.50 → 0.58: 같은 두 표본에 대한 두 번째 명령 판정',
         rows: [
-          ['초기 · 공통 한도', '모방 거부 / 수동 거부', '두 모드 모두 변화량 0.08이 허용량 0.01875를 넘습니다.'],
-          ['최종 · 모방', '허용', '모방용 한도의 허용량은 0.125입니다.'],
-          ['최종 · 수동', '거부', '공통 한도를 유지해 axis_rate_exceeded를 반환합니다.'],
+          ['초기 공통 한도', '모방 거부 / 수동 거부', '두 모드 모두 변화량 0.08이 허용량 0.01875를 넘습니다.'],
+          ['최종 모방 한도', '허용', '모방용 한도의 허용량은 0.125입니다.'],
+          ['최종 수동 한도', '거부', '공통 한도를 유지해 axis_rate_exceeded를 반환합니다.'],
         ],
       },
-      source: '초기 73c455b 기준 보관본 command_guard_core.py (Git blob 0dd444f)와 최종 bfbc1d8 대조 · thing_control/test/test_command_guard_core.py의 test_mimic_rate_profile_accepts_vision_delta_without_weakening_manual 입력 사용',
+      source: '초기 73c455b 기준 보관본 command_guard_core.py (Git blob 0dd444f)와 최종 bfbc1d8 대조, thing_control/test/test_command_guard_core.py의 test_mimic_rate_profile_accepts_vision_delta_without_weakening_manual 입력 사용',
     },
   ],
   'hydraulic-robot-rl': [
@@ -51,10 +51,10 @@ export default {
         rows: [
           ['바퀴가 구르지 않음', '바퀴 관절', 'Drive를 제거하고 자유 회전이 가능한지 확인했습니다.'],
           ['팔이 몸체를 관통', '충돌 설정', '자기 충돌을 켜고 팔과 몸체의 접촉을 확인했습니다.'],
-          ['실기에서 팔이 떨림', '명령 전달', '학습 점수 대신 관절 매핑과 명령 주기·크기를 점검했습니다.'],
+          ['실기에서 팔이 떨림', '명령 전달', '학습 점수 대신 관절 매핑과 명령의 주기와 크기를 점검했습니다.'],
         ],
       },
-      source: '인턴 개인 과제 기록 「유압식 로봇의 강화학습 기반 제어 가능성 실증」 · portfolioEditorial.js의 물리 설정 수정 및 실기체 채터링 사례',
+      source: '인턴 개인 과제 기록 「유압식 로봇의 강화학습 기반 제어 가능성 실증」, portfolioEditorial.js의 물리 설정 수정 및 실기체 채터링 사례',
     },
     {
       title: '에피소드가 999스텝이어도 전진 거리는 알 수 없습니다',
@@ -65,14 +65,14 @@ export default {
         '별도로 보관한 정책 파일은 CPU에서 44개 값을 모두 0으로 놓고 추론했을 때 유한한 값 12개를 반환했습니다. 이 확인은 파일을 읽어서 정해진 모양의 출력을 얻는 데까지입니다. 10월 로그의 마지막 정책과 같은 파일이라는 근거는 없으므로, 그 출력을 학습 결과의 전진 거리나 실기 성공 여부와 연결하지 않았습니다.',
       ],
       visual: {
-        caption: '10월 14일 단일 학습 기록 · 각 행은 연속 100회 평균, 값은 평균 보상 / 평균 길이(스텝)',
+        caption: '10월 14일 단일 학습 기록: 각 행은 연속 100회 평균, 값은 평균 보상 / 평균 길이(스텝)',
         rows: [
           ['0~99회', '−10.5688 / 786.08', '첫 반복 한 점보다 초기 구간 전체의 길이가 깁니다.'],
           ['1000~1099회', '−0.7530 / 999.00', '이 구간부터 살펴보면 길이만으로는 이후 차이가 보이지 않습니다.'],
           ['4900~4999회', '−0.6356 / 999.00', '길이는 위 구간과 같지만 평균 보상은 다릅니다.'],
         ],
       },
-      source: '로컬 armstrong_cart_flat/2025-10-14_14-12-55 · TensorBoard Train/mean_reward 및 Train/mean_episode_length 각 5,000점 · 별도 CPU 추론 기록: export@fc6a169/policy_1104_1.pt, casebook/robotics.md',
+      source: '로컬 armstrong_cart_flat/2025-10-14_14-12-55, TensorBoard Train/mean_reward 및 Train/mean_episode_length 각 5,000점, 별도 CPU 추론 기록: export@fc6a169/policy_1104_1.pt, casebook/robotics.md',
     },
     {
       title: '리셋 뒤 준비 동작은 20회에서 10회로 바뀌었습니다',
@@ -83,13 +83,13 @@ export default {
         '이 비교로 확인되는 것은 리셋 한 번에 이 구간이 요구하는 준비 스텝 수입니다. 실제 시뮬레이터에서 열 번으로도 접촉이 안정되는지, 전체 학습 시간이 얼마나 달라지는지는 측정하지 않았습니다. 시점도 앞 장의 10월 로그보다 늦어서 그 보상 변화의 원인으로 볼 수 없습니다.',
       ],
       visual: {
-        caption: '같은 환경 하나를 리셋한다고 놓았을 때의 호출 수 · 물리 엔진 미실행',
+        caption: '같은 환경 하나를 리셋한다고 놓았을 때의 호출 수(물리 엔진 미실행)',
         rows: [
           ['d5e1e63', '자세 지정 20 / 스텝 20', '리셋 준비 반복문 한 번 실행'],
           ['622be63', '자세 지정 10 / 스텝 10', '같은 입력, 같은 집계 방식'],
         ],
       },
-      source: '로컬 ArmstrongCart · d5e1e63 → 622be63 · armstrongcart_env.py의 ArmstrongCartEnv._reset_idx 준비 반복문',
+      source: '로컬 ArmstrongCart, d5e1e63 → 622be63, armstrongcart_env.py의 ArmstrongCartEnv._reset_idx 준비 반복문',
     },
   ],
   'smart-assembly-transport': [
@@ -97,19 +97,19 @@ export default {
       title: '배송 완료와 출발지 복귀를 다른 상태로 기록했습니다',
       kind: '개발 이력 대조',
       paragraphs: [
-        '팀의 조립·배송 공정에서 제가 맡은 일은 장비별 응답을 받아 다음 단계를 정하고, 그 상태를 웹 관제에 연결하는 것이었습니다. 수령자에게는 물건이 도착하면 주문이 끝나지만, 운영자가 보기에는 운송 로봇이 아직 목적지에 있습니다. 초기 상태 기계는 배송 완료까지는 표현해도 돌아오는 길을 따로 나타내지 못했습니다.',
+        '팀의 조립과 배송 공정에서 제가 맡은 일은 장비별 응답을 받아 다음 단계를 정하고, 그 상태를 웹 관제에 연결하는 것이었습니다. 수령자에게는 물건이 도착하면 주문이 끝나지만, 운영자가 보기에는 운송 로봇이 아직 목적지에 있습니다. 초기 상태 기계는 배송 완료까지는 표현해도 돌아오는 길을 따로 나타내지 못했습니다.',
         '6월 22일 변경 전후의 이벤트 정의와 상태 기계에 목적지 B인 같은 주문을 넣었습니다. 주문부터 배송 도착까지 아홉 이벤트의 끝은 두 버전 모두 DELIVERED였습니다. 이어서 같은 복귀 요청과 복귀 도착을 넣자 이전 정의는 두 이벤트 이름을 해석하지 못했고, 새 버전은 복귀 중과 복귀 완료를 차례로 반환했습니다.',
         '복귀 요청만 받은 시점에는 다음 주문을 준비하라는 응답이 나오지 않습니다. 출발지에 도착했다는 이벤트가 와야 초기화 요청을 반환합니다. 이 차이 덕분에 관제에서 구분할 수 있는 공정 단계가 늘었습니다. 재생 중에는 반환 문자열만 읽었으므로 로봇의 주행이나 다음 주문의 접수까지 확인한 것은 아닙니다.',
       ],
       visual: {
-        caption: '동일 주문의 마지막 세 이벤트 · 변경 전 / 변경 후',
+        caption: '동일 주문의 마지막 세 이벤트(변경 전후 비교)',
         rows: [
           ['배송 도착', '배송 완료 / 배송 완료', '두 버전 모두 수령지 도착을 기록합니다.'],
           ['복귀 요청', '미정의 / 복귀 중', '새 버전은 출발지로 돌아가라는 요청을 반환합니다.'],
           ['복귀 도착', '미정의 / 복귀 완료', '새 버전이 다음 주문 준비를 요청하는 시점입니다.'],
         ],
       },
-      source: 'yjmini/smart-assembly-transport · 로컬 986e9f6 → 6117a7b · hri_interfaces/events.py, mission_orchestrator/fsm.py · 변경 후 FSM 파일은 공개 main 4cf9451과 동일한 Git blob 23626da',
+      source: 'yjmini/smart-assembly-transport: 로컬 986e9f6 → 6117a7b, hri_interfaces/events.py, mission_orchestrator/fsm.py, 변경 후 FSM 파일은 공개 main 4cf9451과 동일한 Git blob 23626da',
     },
     {
       title: '잠금 중에 도착한 부품 신호는 어떻게 처리할까',
@@ -127,7 +127,7 @@ export default {
           ['관리자 해제', 'CONVEYOR_MOVING', '조립으로 건너뛰지 않고 이송 중 상태로 돌아갑니다.'],
         ],
       },
-      source: 'smart-assembly-transport · FactoryFSM.handle_event 및 _emergency · 986e9f6, 6117a7b, 로컬 8e8d6b8에서 같은 순서로 재생 · casebook/robotics.md 공정 시험 기록',
+      source: 'smart-assembly-transport, FactoryFSM.handle_event 및 _emergency, 986e9f6, 6117a7b, 로컬 8e8d6b8에서 같은 순서로 재생, casebook/robotics.md 공정 시험 기록',
     },
   ],
   'ros2-control-ui': [
@@ -137,17 +137,17 @@ export default {
       paragraphs: [
         '기존 PyQt5 제어 패널을 수정할 때 문제였던 것은 버튼과 상태 문구가 서로 다른 이야기를 한다는 점이었습니다. 전원을 끄면 펌프와 팔 버튼은 꺼졌지만, 선택한 로봇 옆에는 초록색 초기화 완료 문구가 남을 수 있었습니다. 버튼만 보면 꺼진 장비가 문구만 보면 다음 조작을 받을 준비가 된 것처럼 보였습니다.',
         '7월 9일 수정에서는 전원 OFF를 처리할 때 선택한 로봇의 초기화 상태와 진행률을 먼저 대기로 되돌리고, 같은 자리에서 라벨을 다시 그렸습니다. 다음 수신 메시지에 갱신을 맡기지 않은 이유가 있습니다. 전원을 끈 직후라면 화면을 바로잡아 줄 다음 메시지 자체가 없을 수 있기 때문입니다.',
-        '부모 커밋과 수정 커밋에서 표시 메서드와 전원 버튼 처리 메서드만 꺼내 비교했습니다. 같은 시험용 로봇을 완료·100%로 두고 두 코드에 똑같이 OFF 값을 넣었습니다. 이전 라벨은 완료였고 수정 뒤에는 대기였습니다. 화면 밖에서 Qt 위젯을 사용하고 명령 전송은 비워 두었으므로, 장비의 전원 상태가 아니라 조작 직후 화면이 어떻게 달라졌는지 비교한 결과입니다.',
+        '부모 커밋과 수정 커밋에서 표시 메서드와 전원 버튼 처리 메서드만 꺼내 비교했습니다. 같은 시험용 로봇을 완료 상태(진행률 100%)로 두고 두 코드에 똑같이 OFF 값을 넣었습니다. 이전 라벨은 완료였고 수정 뒤에는 대기였습니다. 화면 밖에서 Qt 위젯을 사용하고 명령 전송은 비워 두었으므로, 장비의 전원 상태가 아니라 조작 직후 화면이 어떻게 달라졌는지 비교한 결과입니다.',
       ],
       visual: {
-        caption: '같은 DEMO 로봇 · 완료 상태에서 OFF 입력 한 번 뒤의 내부 값과 라벨',
+        caption: '같은 DEMO 로봇의 완료 상태에서 OFF 입력 한 번 뒤의 내부 값과 라벨',
         rows: [
-          ['입력 전 · 두 버전', '상태 2 / 100%', 'DEMO (Initializing Done)'],
-          ['042e603 · 입력 후', '상태 2 / 100%', 'DEMO (Initializing Done)'],
-          ['28cfbbb · 입력 후', '상태 0 / 0%', 'DEMO (Waiting)'],
+          ['두 버전 모두 입력 전', '상태 2 / 100%', 'DEMO (Initializing Done)'],
+          ['042e603에서 입력 후', '상태 2 / 100%', 'DEMO (Initializing Done)'],
+          ['28cfbbb에서 입력 후', '상태 0 / 0%', 'DEMO (Waiting)'],
         ],
       },
-      source: '로컬 frontass_rqt · 042e603 → 28cfbbb · armstrong_control_panel_widget.py의 sync_power_buttons, update_sync_status_display · PyQt5 offscreen 동일 입력 비교',
+      source: '로컬 frontass_rqt, 042e603 → 28cfbbb, armstrong_control_panel_widget.py의 sync_power_buttons, update_sync_status_display, PyQt5 offscreen 동일 입력 비교',
     },
     {
       title: '전원 OFF와 수신 상태 없음은 같은 사건이 아닙니다',
@@ -160,11 +160,11 @@ export default {
       visual: {
         caption: '마지막 라벨이 완료일 때 두 경로가 화면을 갱신하는 방식',
         rows: [
-          ['OFF 버튼 처리 · 28cfbbb', '표시 함수 호출', '내부 값을 대기로 바꾼 후 라벨도 대기로 고칩니다.'],
-          ['수신값 없는 타이머 · 12c63fe', '표시 함수 미호출', '내부 값이 미확인이어도 라벨에는 직전 완료 문구가 남습니다.'],
+          ['OFF 버튼 처리(28cfbbb)', '표시 함수 호출', '내부 값을 대기로 바꾼 후 라벨도 대기로 고칩니다.'],
+          ['수신값 없는 타이머(12c63fe)', '표시 함수 미호출', '내부 값이 미확인이어도 라벨에는 직전 완료 문구가 남습니다.'],
         ],
       },
-      source: '로컬 frontass_rqt@12c63fe · armstrong_control_panel_widget.py의 cb_timer_100ms_panel, update_sync_status_display · casebook/robotics.md 오프스크린 QLabel 재현 기록',
+      source: '로컬 frontass_rqt@12c63fe, armstrong_control_panel_widget.py의 cb_timer_100ms_panel, update_sync_status_display, casebook/robotics.md 오프스크린 QLabel 재현 기록',
     },
   ],
 }

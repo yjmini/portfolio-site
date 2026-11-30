@@ -5,13 +5,13 @@ const figure = {
   contributionIndex: 0,
 }
 
-const viewer = { src: 'assets/cadflow-case/demo-footprint-viewer.webp', alt: '왼쪽의 핀 번호·좌표 목록과 오른쪽의 기판 패드 배치를 보여 주는 CADFlow 화면', caption: '시연 화면: 왼쪽 핀 목록의 번호와 좌표를 오른쪽 패드에서 확인합니다.' }
-const compare = { src: 'assets/cadflow-case/demo-thermal-pad-comparison.webp', alt: '두 파일을 겹쳐 보고 핀 패드 일치와 방열 패드·비아 차이를 구분한 CADFlow 비교 화면', caption: '시연 화면: 핀 패드는 일치하지만 방열 패드·비아에는 차이 3개가 남았습니다.' }
+const viewer = { src: 'assets/cadflow-case/demo-footprint-viewer.webp', alt: '왼쪽의 핀 번호와 좌표 목록과 오른쪽의 기판 패드 배치를 보여 주는 CADFlow 화면', caption: '시연 화면: 왼쪽 핀 목록의 번호와 좌표를 오른쪽 패드에서 확인합니다.' }
+const compare = { src: 'assets/cadflow-case/demo-thermal-pad-comparison.webp', alt: '두 파일을 겹쳐 보고 핀 패드 일치와 방열 패드와 비아 차이를 구분한 CADFlow 비교 화면', caption: '시연 화면: 핀 패드는 일치하지만 방열 패드와 비아에는 차이 3개가 남았습니다.' }
 
 const identity = {
-  slug: 'cadflow', title: 'CADFlow · 전자부품 CAD 라이브러리 자동화',
-  period: '2026.10 — 2026.11',
-  role: '데이터시트의 핀·치수 추출, 독립 검사와 결과 비교 화면 구현',
+  slug: 'cadflow', title: 'CADFlow - 전자부품 CAD 라이브러리 자동화',
+  period: '2026.10 - 2026.11',
+  role: '데이터시트의 핀과 치수 추출, 독립 검사와 결과 비교 화면 구현',
   stack: ['Python', 'LLM', 'MCP', 'pytest'],
   links: [],
 }
@@ -23,7 +23,7 @@ export const cadflowProject = {
   summary: '전자부품을 설계에 쓰려면 회로도에 연결할 단자와 기판에 납땜할 자리를 같은 핀 번호로 등록해야 합니다. 팀은 데이터시트에서 두 도형의 초안을 만드는 도구를 개발했고, 그중 원문에서 값을 읽고 생성 결과를 대조하는 부분을 맡았습니다.',
   image: viewer.src, imageAlt: viewer.alt, printImage: viewer.src, printGallery: [viewer, compare, figure], imagePosition: 'center',
   private: true, featured: false,
-  metrics: [{ value: '핀·치수', label: '원문에서 추출' }, { value: '파일 재검사', label: '저장 결과와 명세 대조' }],
+  metrics: [{ value: '핀과 치수', label: '원문에서 추출' }, { value: '파일 재검사', label: '저장 결과와 명세 대조' }],
   problem: '핀 개수가 맞아도 1번과 2번의 자리가 바뀌면 다른 신호가 연결됩니다. 생성한 그림만 보고는 원문을 잘못 읽었는지, 파일을 쓰는 과정에서 위치가 달라졌는지 알기 어려웠습니다.',
   decision: '추출한 핀 번호와 치수에 근거 페이지를 남겼습니다. 검사할 때는 앞선 추출값을 보여 주지 않고 원문을 다시 읽게 했습니다. 저장한 CAD 파일도 다시 열어 핀별 위치와 형상을 비교 화면에 표시했습니다.',
   result: '합성 부품으로 단자 순서를 바꾸는 오류를 재현해 수정했습니다. 초기 버전에서는 실제 모델로 보고서와 검토 대기 단계까지 실행했습니다. 후속 버전의 로컬 시험은 합성 입력을 사용했으며, 실제 CAD에서의 등록이나 제작 승인을 입증하는 시험은 아니었습니다.',
@@ -31,15 +31,15 @@ export const cadflowProject = {
 }
 
 export const cadflowEditorialProject = {
-  ...identity, team: '팀 프로젝트 · 추출·검사와 CAD 생성 역할 분담',
+  ...identity, team: '팀 프로젝트: 추출 및 검사와 CAD 생성 역할 분담',
   background: '데이터시트에는 핀의 기능을 설명하는 표와 부품의 모양을 나타내는 치수도가 따로 있습니다. 설계자는 두 자료를 맞춰 회로도와 기판에서 쓸 부품을 등록합니다.',
   goal: '반복 입력은 줄이되, 어느 페이지에서 읽은 값인지와 무엇을 더 확인해야 하는지는 검토자가 알 수 있게 했습니다.',
-  features: ['핀·치수와 근거 페이지 추출', '회로 심볼·기판 풋프린트 초안 생성', '저장 파일 재검사와 차이 표시'],
-  flow: ['데이터시트', '핀·치수 명세', '도형 생성', '파일 재검사', '결과 검토'],
+  features: ['핀, 치수와 근거 페이지 추출', '회로 심볼과 기판 풋프린트 초안 생성', '저장 파일 재검사와 차이 표시'],
+  flow: ['데이터시트', '핀과 치수 명세', '도형 생성', '파일 재검사', '결과 검토'],
   gallery: [viewer, compare],
   contributions: [
     { title: '핀 번호와 치수에 출처 남기기', body: '선택한 부품의 핀과 치수를 원문 페이지에 연결했습니다. 문서에서 찾지 못한 값은 임의로 채우지 않고 미확정으로 남겼습니다.', proof: '그림 1: 목록의 1번은 기판 그림 왼쪽 아래의 1번 패드에 대응합니다.' },
-    { title: '생성 결과를 처음부터 다시 검사하기', body: '원문을 별도로 다시 읽는 검사와 저장 파일을 읽어 위치·형상을 비교하는 검사를 연결했습니다. 차이가 난 핀을 표와 겹쳐 보기 화면에서 찾을 수 있게 했습니다.', proof: '검증 방법: 핀이나 패드 하나만 다른 합성 파일 쌍을 만들어 화면과 보고서의 판정을 비교했습니다.' },
+    { title: '생성 결과를 처음부터 다시 검사하기', body: '원문을 별도로 다시 읽는 검사와 저장 파일을 읽어 위치와 형상을 비교하는 검사를 연결했습니다. 차이가 난 핀을 표와 겹쳐 보기 화면에서 찾을 수 있게 했습니다.', proof: '검증 방법: 핀이나 패드 하나만 다른 합성 파일 쌍을 만들어 화면과 보고서의 판정을 비교했습니다.' },
   ],
   cases: [
     { title: '핀 개수는 같은데 연결 위치가 달라지는 문제', before: '합성 부품에서 핀 번호는 모두 있었지만 일부 번호가 원문과 다른 자리에 놓였습니다.', cause: '단자 목록을 숫자순으로 정렬하면서 도면에 명시된 배치 순서가 사라졌습니다.', action: '원문의 순서를 보존하고, 번호 목록뿐 아니라 각 번호가 놓인 자리도 비교하는 회귀 시험을 추가했습니다.', after: '같은 번호 집합이라도 배치만 바뀐 사례를 시험에서 구분할 수 있었습니다.' },

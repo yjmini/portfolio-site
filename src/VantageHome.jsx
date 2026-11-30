@@ -12,7 +12,7 @@ const filters = [ ['all', '전체'], ['learning', '강화학습'], ['control', '
 const subject = projects.find(p => p.slug === 'hydraulic-robot-rl')
 const titles = {
   'hydraulic-robot-rl': '유압식 로봇의 전진 정책', kinderbot: 'KinderBot', cadflow: 'CADFlow',
-  'thing-robot-hand': 'THING 로봇 손', 'smart-assembly-transport': '스마트 조립·무인 운송',
+  'thing-robot-hand': 'THING 로봇 손', 'smart-assembly-transport': '스마트 조립 및 무인 운송',
   'go1-remote-inspection': 'Go1 원격 점검',
 }
 const figureSrc = publicAsset('assets/vantage/arm-cloud.svg')
