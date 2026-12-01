@@ -96,6 +96,10 @@
 .case-study dd { font-size: 10.5pt; line-height: 1.7; }
 .case-study .case-after { background: #f6f7f2; padding: 3.7mm 3mm; }
 .case-after dt { color: var(--accent); }
+/* Keep the two measured case reports on their sheets without reducing body type. */
+.print-portfolio-page :is(.case-kinderbot, .case-cadflow) .case-list { margin-top: 4mm; gap: 4mm; }
+.print-portfolio-page :is(.case-kinderbot, .case-cadflow) .case-study dl>div { padding-block: 2mm; }
+.print-portfolio-page :is(.case-kinderbot, .case-cadflow) .case-study>h3 { margin-bottom: 2mm; }
 .project-outcome { margin-top: 6mm; padding-top: 4mm; border-top: .5mm solid var(--ink); }
 .project-outcome>h3 { margin-bottom: 2mm; }
 .project-outcome dl>div { display: grid; grid-template-columns: 23mm 1fr; gap: 4mm; margin-top: 2mm; }

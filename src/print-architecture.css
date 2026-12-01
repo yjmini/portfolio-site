@@ -1,0 +1,31 @@
+/* Full-width inset on the A4 project sheet; no changes to the site's galleries. */
+.print-portfolio-page .print-architecture {
+  display: block;
+  margin: 2mm 0;
+  padding: 0;
+  break-inside: avoid;
+  color: #17282f;
+}
+.print-portfolio-page .print-architecture > figcaption {
+  margin: 0 0 1mm;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 9.5pt;
+  font-weight: 600;
+  line-height: 1.22;
+}
+.print-portfolio-page .print-architecture > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  letter-spacing: normal;
+  print-color-adjust: exact;
+}
+.print-architecture .pa-zone rect { fill: #f2f5f6; stroke: #82949c; stroke-dasharray: 4 3; }
+.print-architecture .pa-zone text { fill: #38515e; font-size: 12px; font-weight: 600; }
+.print-architecture .pa-node rect { fill: #fff; stroke: #657d88; stroke-width: 1.15; }
+.print-architecture .pa-node text { fill: #17282f; font-size: 13px; font-weight: 600; text-anchor: middle; }
+.print-architecture .pa-node .pa-detail, .print-architecture .pa-port { fill: #364e5b; font-size: 11.8px; font-weight: 400; text-anchor: middle; }
+.print-architecture .pa-link { fill: none; stroke: #385767; stroke-width: 1.45; stroke-linejoin: round; }

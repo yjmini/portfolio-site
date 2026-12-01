@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const source = readFileSync(new URL('../src/PrintPortfolio.jsx', import.meta.url), 'utf8')
+const source = ['PrintPortfolio.jsx', 'printPlan.js'].map(name => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8')).join('\n')
 const sharedData = readFileSync(new URL('../src/data.js', import.meta.url), 'utf8')
 
 test('print route selects an independent editorial plan without changing the normal website', () => {

@@ -1,0 +1,33 @@
+/* Only the two opening sheets; paper geometry stays with the shared Sheet. */
+.opening-profile .opening-portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5mm;
+  margin: 4mm 0;
+}
+.opening-profile .opening-portrait::before,
+.opening-profile .opening-portrait::after {
+  content: '';
+  flex: 1;
+  border-top: .2mm solid var(--line);
+}
+.opening-profile .opening-portrait .vp-portrait { width: 23mm; height: 29mm; object-fit: contain; }
+.opening-profile .profile-contact { font-style: normal; border: 0; padding-block: 2mm; }
+.print-portfolio-page .opening-profile .timeline-row { padding-block: 1.9mm; }
+.print-portfolio-page .opening-profile .profile-awards li { padding-block: 1.8mm; }
+.opening-skills .opening-stack article {
+  display: grid;
+  grid-template-columns: 41mm minmax(0, 1fr);
+  gap: 4mm;
+  padding: 3.2mm 0;
+  border-bottom: .25mm solid var(--line);
+}
+.opening-skills .opening-stack-name { display: flex; gap: 2mm; align-items: flex-start; }
+.opening-skills .opening-stack-name span { display: grid; gap: 1mm; justify-items: center; }
+.opening-skills .opening-stack-name img, .opening-skills .opening-stack-name svg { width: 4.6mm; height: 4.6mm; object-fit: contain; }
+.print-portfolio-page .opening-skills .opening-stack h3 { font-size: 10pt; }
+.opening-skills .opening-stack strong { font-size: 10pt; }
+.print-portfolio-page .opening-skills .opening-stack p { margin-top: .7mm; color: var(--muted); font-size: 9.3pt; line-height: 1.45; }
+.opening-skills .opening-stack p b { margin-right: 1mm; color: var(--accent); }
+.opening-skills :is(.support-skills, .ai-tool-note, .qualifications) { margin-top: 4mm; }

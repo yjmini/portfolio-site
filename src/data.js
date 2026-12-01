@@ -366,7 +366,7 @@ export const experience = [
     location: 'Gwangju, Full-time training',
     current: true,
     summary: 'C/C++, Python, Linux, ROS2와 센서, 비전, 제어를 실제 장비 및 Mock 환경에서 연결하고 있습니다.',
-    bullets: ['THING 로봇 손의 Command Manager, Guard, Safety Manager 등 제어 및 안전 계층 구현', '공개 제어 테스트 16개와 STOP과 제어권 경합 경로 검증', '삼성 SW 역량 테스트 A형 취득, 내부 평가 평균 약 90점'],
+    bullets: ['THING 로봇 손의 Command Manager, Guard, Safety Manager 등 제어 및 안전 계층 구현', '공개 제어 테스트 16개와 STOP과 제어권 경합 경로 검증', '내부 평가 평균 약 90점'],
   },
   {
     period: '2025.06 - 2025.12',
@@ -410,7 +410,6 @@ export const awards = [
 
 export const certifications = [
   ['정보처리기사', '2026'],
-  ['Samsung SW Competency A', '2026'],
   ['TOEIC Speaking', 'IH'],
   ['SQLD', '2023'],
   ['ADsP', '2023'],

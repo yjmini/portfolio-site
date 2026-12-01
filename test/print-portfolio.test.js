@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { awards, certifications, projects } from '../src/data.js'
 
-const source = readFileSync(new URL('../src/PrintPortfolio.jsx', import.meta.url), 'utf8')
+const source = ['PrintPortfolio.jsx', 'PrintOpening.jsx', 'PrintParts.jsx'].map(name => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8')).join('\n')
 const css = readFileSync(new URL('../src/print-portfolio.css', import.meta.url), 'utf8')
 const siteCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
@@ -20,13 +20,15 @@ test('specific contributions and their evidence are rendered together', () => {
   assert.match(source, /<figcaption>/u)
   assert.match(source, /주요 기능/u)
   assert.match(source, /팀 구성/u)
-  assert.match(source, /시스템 흐름/u)
+  assert.match(source, /<PrintArchitecture slug=\{project\.slug\}/u)
+  assert.doesNotMatch(source, /<Flow\s|<h3>핵심 강점|profile-intro|삼성 SW 역량 테스트 A형/u)
   assert.doesNotMatch(source, /검증 근거|질문에서 시작한 문제 해결|증상 나열이 아닌|모호한 운전 상태 잔류/u)
 })
 
 test('troubleshooting presents before/cause/action/after and a separate outcome and reflection', () => {
   for (const field of ['item.before', 'item.cause', 'item.action', 'item.after', 'project.outcome', 'project.reflection', 'project.nextStep']) assert.ok(source.includes(field), field)
-  assert.match(source, /관찰한 변화/u)
+  assert.match(source, /발견 단서/u)
+  assert.match(source, /확인 결과/u)
   assert.match(source, /성과/u)
   assert.match(source, /회고/u)
   assert.match(source, /다음에는/u)
@@ -34,9 +36,10 @@ test('troubleshooting presents before/cause/action/after and a separate outcome 
 })
 
 test('skill scope is backed by concrete implementation evidence instead of uncalibrated scores', () => {
-  assert.match(source, /skill.evidence/u)
-  assert.match(source, /skill.project/u)
-  assert.match(source, /skill.level/u)
+  assert.match(source, /\{purpose\}/u)
+  assert.match(source, /\{project\}/u)
+  assert.match(source, /\{example\}/u)
+  assert.match(source, /LLM 개인 위키|개인 LLM 위키/u)
   assert.doesNotMatch(source, /SkillMeter|skill-meter|5칸 중/u)
   assert.match(source, /보조 기술/u)
   assert.match(source, /Hermes Agent/u)
