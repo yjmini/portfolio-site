@@ -26,7 +26,7 @@ test('specific contributions and their evidence are rendered together', () => {
 })
 
 test('troubleshooting presents before/cause/action/after and a separate outcome and reflection', () => {
-  for (const field of ['item.before', 'item.cause', 'item.action', 'item.after', 'project.outcome', 'project.reflection']) assert.ok(source.includes(field), field)
+  for (const field of ["'before'", "'cause'", "'action'", "'after'", 'project.outcome', 'project.reflection']) assert.ok(source.includes(field), field)
   assert.match(source, /발견 단서/u)
   assert.match(source, /확인 결과/u)
   assert.match(source, /성과/u)

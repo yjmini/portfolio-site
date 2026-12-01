@@ -18,6 +18,7 @@ const evidence = {
 }
 export default function CaseMeasurements({slug, print = false}) {
   const e=evidence[slug]; if(!e)return null
-  if (print && slug === 'cadflow') return <section className="case-measurements"><h3>속도와 별개로 확인한 생성 품질</h3><p><strong>419개 일치 / 17개 불일치</strong>기준 파일과 대조할 수 있었던 436개 항목의 팀 비교 결과. 부품별 합격률이 아니라 핀과 도형 등 개별 항목의 일치 여부.</p><p className="cm-source">팀 최종 발표 39~42쪽. 버전별 시간은 각 버전의 발표 사례이며 수작업 대비 수치가 아님.</p></section>
+  if (print && slug === 'cadflow') return <section className="case-measurements"><h3>생성 시간과 별도로 확인한 파일 품질</h3><ul className="print-points"><li>기준 파일과 대조한 핀 및 도형 436개 항목 중 419개 일치, 17개 불일치</li><li>비교 단위는 부품이 아닌 개별 항목 / 팀 최종 발표 42쪽</li></ul></section>
+  if (print && slug === 'kinderbot') return <section className="case-measurements"><h3>팀 통합 시험 | 가상 교실에서 같은 준비 요청 2회</h3><ul className="print-points"><li>토마토 2개와 생선 2개 요청 → 두 번 모두 테이블 트레이에 4개 배치 완료</li><li>요청부터 완료까지 6분 15.0초 / 시뮬레이터 재시작 뒤 6분 16.2초</li><li>2026년 9월 26일 Isaac Sim 시험 / 역기구학 제어와 교구 고정 제약 사용 / 프로그램 기동 시간 제외</li></ul></section>
   return <section className="case-measurements" aria-label="팀 시험 및 비교 결과"><h3>{e.heading}</h3><dl>{e.rows.map(([label,value,detail])=><div key={label}><dt>{label}</dt><dd><strong>{value}</strong><p>{detail}</p></dd></div>)}</dl><p className="cm-source">{e.source}</p></section>
 }

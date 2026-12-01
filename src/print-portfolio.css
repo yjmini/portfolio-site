@@ -127,6 +127,16 @@
 .extra-case dd { font-size: 9pt; line-height: 1.45; }
 .print-portfolio-page .extra-reflection { font-size: 8.8pt; line-height: 1.5; margin-top: 2mm; color: var(--muted); }
 .extra-reflection b { color: var(--accent); }
+.print-portfolio-page .print-points { list-style: disc outside; padding-left: 3.7mm; margin: 0; line-height: 1.48; }
+.print-portfolio-page .print-points li::marker { color: var(--accent); font-size: .8em; }
+.print-portfolio-page .print-points li + li { margin-top: .55mm; }
+.print-portfolio-page .contributions .print-points { margin-top: .8mm; }
+.print-portfolio-page .proof-points { color: var(--muted); font-size: 9pt; }
+.print-portfolio-page .case-study dl>div { padding-block: 2.2mm; }
+.print-portfolio-page .extra-case>div { grid-template-columns: 19mm 1fr; }
+.print-portfolio-page .extra-content { font-size: 9pt; }
+.print-portfolio-page .extra-content section { margin-top: 1mm; }
+.print-portfolio-page .extra-reflection { display: flex; gap: 1mm; }
 @media print {
   html, body, #root { width: 210mm !important; min-width: 210mm !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; color-scheme: light; }
   .print-portfolio-page { width: 210mm; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

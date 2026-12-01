@@ -19,18 +19,17 @@ const qualificationColumns = [
 ]
 
 const skills = [
-  { name: 'Python / pytest', icons: ['python'], purpose: '핀 개수가 같아도 위치가 바뀐 오류를 찾기 위한 파일 비교', project: 'CADFlow', example: '저장한 CAD 파일을 다시 열어 핀 번호별 위치와 패드 형상을 대조. 핀 하나만 다른 합성 파일 쌍으로 판정 확인.' },
-
-  { name: 'ROS2', icons: ['ros'], purpose: '여러 입력이 같은 장치를 제어할 때 명령 충돌 방지', project: '로봇 손', example: '수동 명령과 손동작 모방 명령 사이의 제어권 중재. 선택된 명령도 시각과 순서를 검사한 뒤 전달.' },
-  { name: 'Isaac Lab', icons: ['nvidia'], purpose: '로봇이 제자리에서 흔들리는 동작과 실제 전진을 구분하는 학습 환경 구성', project: '유압 로봇', example: '시뮬레이션에서 수동 바퀴의 회전과 팔 접촉을 확인하고 전진 속도 보상을 학습 영상과 대조.' },
-  { name: 'PyTorch', icons: ['pytorch'], purpose: '학습한 PPO 정책을 불러와 관절 목표값 추론', project: '유압 로봇', example: '기존 강화학습 라이브러리로 학습한 정책에 관측값을 입력하고, 출력을 실기 관절 순서에 맞춰 ROS2 명령으로 변환.' },
-  { name: 'RTAB-Map', icons: ['ros'], purpose: '로봇 밖에서도 주변 지형을 확인할 수 있도록 지도 생성과 표시 연결', project: 'Go1 원격 점검', example: 'RealSense 깊이 영상과 컬러 영상을 RTAB-Map에 입력하고 원격 RViz에서 3D 지도 확인.' },
-  { name: 'YOLOv10', icons: ['yolo'], purpose: '기존 탐지 모델의 출력을 다른 프로그램에서 재사용', project: 'Go1 원격 점검', example: 'ROS 카메라 영상을 기존 모델에 입력하고 탐지 결과를 별도 토픽으로 발행.' },
-  { name: 'PyQt5', icons: ['qt'], purpose: '화면의 조작 가능 여부를 실제 장비 상태와 일치시키기', project: '로봇 제어 UI', example: '전원과 초기화 상태에 따라 버튼 활성 조건을 수정. 전원 OFF 입력에서 이전 완료 표시를 지우고 진행률을 0%로 초기화.' },
+  { name: 'Isaac Lab', icons: ['nvidia'], purpose: '팔로 지면을 밀어 전진하는 유압 로봇의 학습 환경 구성', project: '유압 로봇', example: '자유롭게 굴러야 하는 바퀴의 구동 설정 제거 및 팔과 몸통의 충돌 확인' },
+  { name: 'PyTorch', icons: ['pytorch'], purpose: '학습한 PPO 정책으로 실기 관절 목표값 추론', project: '유압 로봇', example: '센서 관측값을 정책에 입력하고 출력을 실기 관절 순서에 맞춰 ROS2 명령으로 변환' },
+  { name: 'ROS2', icons: ['ros'], purpose: '하나의 로봇 손에 여러 입력이 동시에 명령하지 않도록 제어권 중재', project: 'THING', example: '선택된 명령의 생성 시각과 축별 변화량 검사 후 모터 드라이버에 전달' },
+  { name: 'Python / pytest', icons: ['python'], purpose: '핀 개수가 같아도 위치가 뒤바뀐 CAD 파일 식별', project: 'CADFlow', example: '저장 파일을 다시 열어 핀 번호별 좌표를 대조하고 합성 파일 쌍으로 누락과 추가 판정 확인' },
+  { name: 'RTAB-Map', icons: ['ros'], purpose: '원격 관제 화면에서 로봇 주변 지형 확인', project: 'Go1', example: 'RealSense 컬러 영상과 깊이 영상으로 3차원 지도를 생성하고 원격 RViz에 표시' },
+  { name: 'YOLOv10', icons: ['yolo'], purpose: '기존 탐지 모델의 출력을 관제 프로그램에 연결', project: 'Go1', example: 'ROS 카메라 영상에서 탐지한 물체의 상자 좌표와 영상을 별도 토픽으로 발행' },
+  { name: 'PyQt5', icons: ['qt'], purpose: '장비를 껐을 때 화면에 남는 초기화 완료 표시 제거', project: '로봇 제어 UI', example: '전원 OFF 처리 안에서 대기 문구와 진행률 0%를 함께 표시' },
 ]
 const aiTools = [
-  { name: 'Hermes Agent', icon: 'hermes-agent.svg', use: '개인 LLM 위키 구축: 기술 자료와 시행착오를 주제별로 연결하고, 다음 구현 때 이전 결정과 근거를 다시 찾아 활용.' },
-  { name: 'Codex', icon: 'codex.png', use: '코드와 테스트 초안 작성에 활용. 변경 사항은 직접 실행해 결과 확인.' },
+  { name: 'Hermes Agent', icon: 'hermes-agent.svg', use: '개인 LLM 위키에 기술 자료와 시행착오를 주제별로 연결해 다음 구현에서 이전 결정의 근거를 다시 확인' },
+  { name: 'Codex', icon: 'codex.png', use: '코드와 테스트 초안 작성에 활용한 뒤 수정본을 직접 실행해 결과 대조' },
 ]
 
 export function ProfilePage() {
