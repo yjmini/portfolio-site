@@ -1,0 +1,22 @@
+포트폴리오용 제품 아이콘 출처
+
+hermes-agent.svg | Hermes Agent (Nous Research)
+공식 저장소의 웹사이트 파비콘. 고정 커밋의 SVG를 수정 없이 보관했다.
+출처: https://github.com/NousResearch/hermes-agent/blob/231f45b0325be2a7aed91a69711ba6873cef64cd/website/static/img/favicon.svg
+원본: https://raw.githubusercontent.com/NousResearch/hermes-agent/231f45b0325be2a7aed91a69711ba6873cef64cd/website/static/img/favicon.svg
+SHA-256: 6c4968c1a46f104559684826ed8061fad6052711ff0af9c6b36a6ce674536684
+저장소 MIT 라이선스 전문: LICENSE-hermes-agent.txt (Copyright (c) 2025 Nous Research)
+라이선스 원문: https://raw.githubusercontent.com/NousResearch/hermes-agent/231f45b0325be2a7aed91a69711ba6873cef64cd/LICENSE
+
+codex.png | Codex IDE 확장 (OpenAI)
+OpenAI 공식 설치 문서에서 연결한 Visual Studio Marketplace의 “Codex – OpenAI’s coding agent” 확장 아이콘. 게시자 openai, 확장 ID openai.chatgpt, 버전 26.51120.50957. 등록된 PNG 원본(385 × 385)을 수정 없이 보관했다. OpenAI 매듭 문양이며, 별도의 Codex 데스크톱 앱 전용 로고는 아니다.
+공식 설치 문서: https://developers.openai.com/codex/ide
+배포 페이지: https://marketplace.visualstudio.com/items?itemName=openai.chatgpt
+원본: https://openai.gallerycdn.vsassets.io/extensions/openai/chatgpt/26.51120.50957/1795554019796/Microsoft.VisualStudio.Services.Icons.Default
+SHA-256: 2ce1c57dd3b312417106a487815ab1235bddce17e1fa9b32a2f048bd71ee25d3
+확장 배포본의 라이선스 안내 원문: LICENSE-codex-extension.txt
+안내 출처: https://openai.gallerycdn.vsassets.io/extensions/openai/chatgpt/26.51120.50957/1795554019796/Microsoft.VisualStudio.Services.Content.License
+해당 안내는 OpenAI 이용약관을 가리킨다. Codex CLI 소스 라이선스를 이 아이콘에 적용하지 않는다. 브랜드 지침: https://openai.com/brand/
+
+사용 메모: 각 표장은 해당 권리자의 것이다. 공식 출처라는 사실이 로고의 자유로운 재배포나 제휴 또는 후원 표시 권한을 뜻하지 않는다. 사용한 도구를 식별할 때 제품명을 병기한다.
+인쇄 확인: 두 파일을 각각 흰 배경, 폭 10 mm, 300 dpi 상당(118 × 118 px)으로 렌더링해 흑백에서도 문양을 확인했다. 실물 출력 또는 포트폴리오 지면 검수는 하지 않았다.

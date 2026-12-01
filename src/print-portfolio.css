@@ -54,8 +54,10 @@
 .editorial-skills p { font-size: 10pt; line-height: 1.55; }
 .editorial-skills small { display: block; margin-top: 1mm; color: var(--muted); font-size: 8.3pt; }
 .support-skills, .ai-tool-note, .qualifications { margin-top: 5mm; }
-.support-skills>p, .ai-tool-note>p { margin-top: 2mm; font-size: 9.5pt; color: var(--muted); }
-.qualifications .recognition-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; margin-top: 2mm; }
+.support-skills>p { margin-top: 2mm; font-size: 9.5pt; color: var(--muted); }
+.ai-tool-note .editorial-skills article { align-items: center; padding-block: 2mm; }
+.ai-tool-note .editorial-skills p { font-size: 9.5pt; }
+.qualifications .qualification-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin-top: 2mm; }
 .project-meta { margin-top: 3mm; padding-bottom: 3mm; border-bottom: .25mm solid var(--line); }
 .project-meta p { display: grid; grid-template-columns: 20mm 1fr; gap: 3mm; margin-top: 1mm; font-size: 9pt; }
 .project-meta b { color: var(--accent); }

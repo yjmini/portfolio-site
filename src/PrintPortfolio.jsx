@@ -14,10 +14,21 @@ const totalPages = 2 + printProjects.length * 2 + 2
 const skillIconFiles = { ROS2: 'ros', Python: 'python', 'Isaac Lab': 'nvidia', PyTorch: 'pytorch', 'RTAB-Map': 'ros', YOLOv10: 'yolo', PyQt5: 'qt' }
 const projectNames = Object.fromEntries([...editorialProjects, ...supportProjects].map(project => [project.slug, project.title]))
 const educationActivities = [
-  { period: '2026.01 - 현재', title: 'SSAFY 15기 Embedded Robotics Track', organizer: '삼성 청년 SW·AI 아카데미', detail: 'C/C++, Python, Linux, ROS2 기반 로봇 프로젝트. 삼성 SW 역량 테스트 A형 취득.' },
+  { period: '2026.01 - 현재', title: 'SSAFY 15기 Embedded Robot Track', organizer: '삼성 청년 SW·AI 아카데미', detail: 'C/C++, Python, Linux, ROS2 기반 로봇 프로젝트. 삼성 SW 역량 테스트 A형 취득.' },
   { period: '2024.12 - 2025.02', title: '심층강화학습 윈터스쿨', organizer: '한국기술교육대학교', detail: 'Unity ML-Agents와 Hugging Face Deep RL Course 기반 학습 및 강화학습 구조 발표.' },
   { period: '2023.03 - 2023.06', title: '군 SW·AI 역량강화 교육', organizer: '대한민국 육군', detail: 'Python, 데이터 분석, AI 기초 교육과 팀 프로젝트. 국방부 장관 명의 수료증.' },
   { period: '2022.05 - 2022.12', title: '메타버스 아카데미 1기 콘텐츠 창작자 과정', organizer: '한국전파진흥협회', detail: '3ds Max, Unity, The Sandbox 기반 3D 에셋과 인터랙션 제작.' },
+]
+
+const printAwards = [['삼성 청년 SW·AI 아카데미 특화프로젝트 우수상(1등)', 'Samsung, 2026'], ...awards]
+const credentialMeta = Object.fromEntries(certifications)
+const qualificationColumns = [
+  ['정보처리기사', 'ADsP', 'SQLD'].map(name => [name, credentialMeta[name]]),
+  [['TOEIC Speaking', 'Intermediate High(140)'], ['삼성 SW 역량 테스트 A형', credentialMeta['Samsung SW Competency A']]],
+]
+const aiTools = [
+  { name: 'Hermes Agent', icon: 'hermes-agent.svg', use: '기술 자료를 조사하고 구현에 필요한 내용을 정리합니다.' },
+  { name: 'Codex', icon: 'codex.png', use: '코드 초안과 테스트를 작성하고, 변경 사항은 직접 실행해 확인합니다.' },
 ]
 
 function PageFooter({ page }) {
@@ -40,7 +51,7 @@ function ProfilePage() {
       <div><p className="eyebrow">Robot software engineer</p><h1>윤정민 <small>Yoon Jeongmin</small></h1><h2>학습한 동작을 실제 로봇에서 구현하는 개발자</h2></div>
       <figure className="vp-cover-figure vp-frame">
         <img src={asset('assets/vantage/arm-cloud.svg')} alt="SO-101 로봇팔의 3D 메시를 점으로 표현한 일러스트" />
-        <figcaption>SO-101 <span>/ 메시 일러스트</span></figcaption>
+
       </figure>
     </header>
     <div className="vp-profile-summary">
@@ -58,7 +69,7 @@ function ProfilePage() {
       <div className="timeline-row"><time>2020.03 - 2026.02</time><div><strong>한국기술교육대학교 컴퓨터공학부</strong><p>학사 졸업 / 학점 4.12 / 4.5</p></div></div>
     </section>
     <section className="profile-education"><h3>교육 및 활동</h3>{educationActivities.map(item => <div className="timeline-row" key={item.title}><time>{item.period}</time><div><strong>{item.title}</strong><span className="organizer">{item.organizer}</span><p>{item.detail}</p></div></div>)}</section>
-    <section className="profile-awards"><h3>수상</h3><RecognitionList items={awards} /></section>
+    <section className="profile-awards"><h3>수상</h3><RecognitionList items={printAwards} /></section>
   </Sheet>
 }
 
@@ -71,8 +82,15 @@ function SkillsPage() {
       <div><p>{skill.evidence}</p><small>{projectNames[skill.project]}</small></div>
     </article>)}</div>
     <section className="support-skills"><h3>보조 기술</h3><p>{supportSkills.join(', ')}</p></section>
-    <section className="ai-tool-note"><h3>개발 보조 도구</h3><p>Hermes Agent와 Codex를 자료 조사, 구현 초안, 테스트 작성과 코드 리뷰에 활용합니다. 생성된 변경은 실행 결과와 테스트, 화면 출력을 확인한 뒤 반영합니다.</p></section>
-    <section className="qualifications"><h3>자격 및 어학</h3><RecognitionList items={certifications.map(([name, meta]) => [name === 'Samsung SW Competency A' ? '삼성 SW 역량 테스트 A형' : name, meta])} /></section>
+    <section className="ai-tool-note"><h3>AI 활용 능력</h3>
+      <div className="editorial-skills">{aiTools.map(tool => <article key={tool.name}>
+        <div className="skill-name"><img src={asset(`assets/ai-tools/${tool.icon}`)} alt="" aria-hidden="true" /><strong>{tool.name}</strong></div>
+        <p>{tool.use}</p>
+      </article>)}</div>
+    </section>
+    <section className="qualifications"><h3>자격 및 어학</h3><div className="qualification-columns">
+      {qualificationColumns.map(items => <RecognitionList key={items[0][0]} items={items} />)}
+    </div></section>
   </Sheet>
 }
 
