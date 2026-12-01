@@ -20,9 +20,10 @@ const qualificationColumns = [
 
 const skills = [
   { name: 'Python / pytest', icons: ['python'], purpose: '핀 개수가 같아도 위치가 바뀐 오류를 찾기 위한 파일 비교', project: 'CADFlow', example: '저장한 CAD 파일을 다시 열어 핀 번호별 위치와 패드 형상을 대조. 핀 하나만 다른 합성 파일 쌍으로 판정 확인.' },
-  { name: 'React / TypeScript', purpose: '요청, 수집, 배치를 구분하는 화면 상태 설계', project: 'KinderBot', example: '교사가 품목과 수량을 확인한 뒤 작업 요청. 교구를 집어도 테이블에 놓기 전까지는 배치 대기로 표시.' },
+
   { name: 'ROS2', icons: ['ros'], purpose: '여러 입력이 같은 장치를 제어할 때 명령 충돌 방지', project: '로봇 손', example: '수동 명령과 손동작 모방 명령 사이의 제어권 중재. 선택된 명령도 시각과 순서를 검사한 뒤 전달.' },
-  { name: 'Isaac Lab / PyTorch', icons: ['nvidia', 'pytorch'], purpose: '보상 점수와 실제 움직임을 함께 보며 정책 개선', project: '유압 로봇', example: '학습 영상에서 제자리 흔들림을 확인해 전진 보상 조정. PPO 정책 출력을 실제 관절 순서에 맞춰 적용.' },
+  { name: 'Isaac Lab', icons: ['nvidia'], purpose: '로봇이 제자리에서 흔들리는 동작과 실제 전진을 구분하는 학습 환경 구성', project: '유압 로봇', example: '시뮬레이션에서 수동 바퀴의 회전과 팔 접촉을 확인하고 전진 속도 보상을 학습 영상과 대조.' },
+  { name: 'PyTorch', icons: ['pytorch'], purpose: '학습한 PPO 정책을 불러와 관절 목표값 추론', project: '유압 로봇', example: '기존 강화학습 라이브러리로 학습한 정책에 관측값을 입력하고, 출력을 실기 관절 순서에 맞춰 ROS2 명령으로 변환.' },
   { name: 'RTAB-Map', icons: ['ros'], purpose: '로봇 밖에서도 주변 지형을 확인할 수 있도록 지도 생성과 표시 연결', project: 'Go1 원격 점검', example: 'RealSense 깊이 영상과 컬러 영상을 RTAB-Map에 입력하고 원격 RViz에서 3D 지도 확인.' },
   { name: 'YOLOv10', icons: ['yolo'], purpose: '기존 탐지 모델의 출력을 다른 프로그램에서 재사용', project: 'Go1 원격 점검', example: 'ROS 카메라 영상을 기존 모델에 입력하고 탐지 결과를 별도 토픽으로 발행.' },
   { name: 'PyQt5', icons: ['qt'], purpose: '화면의 조작 가능 여부를 실제 장비 상태와 일치시키기', project: '로봇 제어 UI', example: '전원과 초기화 상태에 따라 버튼 활성 조건을 수정. 전원 OFF 입력에서 이전 완료 표시를 지우고 진행률을 0%로 초기화.' },
