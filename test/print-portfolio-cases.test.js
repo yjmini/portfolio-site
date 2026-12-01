@@ -15,6 +15,9 @@ test('submission route includes both new case pairs, local evidence and consecut
     assert.equal(sheets.length, 14)
     assert.doesNotMatch(sheets.join(' '), /시스템 흐름|그림\s*「|역량\s*테스트\s*A형|Competency A/u)
     assert.doesNotMatch(sheets[0], /핵심 강점|profile-intro/u)
+    assert.match(sheets[0], /class="opening-portrait"[\s\S]*?<address[\s\S]*?mailto:[\s\S]*?github\.com[\s\S]*?#\/projects[\s\S]*?<\/address>[\s\S]*?학력 및 연구 경험/u)
+    assert.match(sheets[8], /어린이집 교사 보조 로봇/u)
+    assert.doesNotMatch(sheets.join(' '), /유치원 교사|다음에는/u)
     for (const pair of [2, 4, 6, 8, 10]) assert.match(sheets[pair], /data-architecture=/u)
     for (const [idx, evidence] of [[5,'301 ms'],[9,'-0.1422 m/s'],[11,'1, 3, 2']]) assert.ok(sheets[idx].includes(evidence) || sheets[idx - 1].includes(evidence))
     sheets.forEach((sheet, i) => {

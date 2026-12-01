@@ -39,13 +39,13 @@ function CaseStudy({ item, index }) {
   </article>
 }
 function Outcome({ project }) {
-  return <section className="project-outcome"><h3>성과와 회고</h3><dl><div><dt>성과</dt><dd>{project.outcome}</dd></div><div><dt>회고</dt><dd>{project.reflection}</dd></div><div><dt>다음에는</dt><dd>{project.nextStep}</dd></div></dl></section>
+  return <section className="project-outcome"><h3>성과와 회고</h3><dl><div><dt>성과</dt><dd>{project.outcome}</dd></div><div><dt>회고</dt><dd>{project.reflection}</dd></div></dl></section>
 }
 function ProjectTroubleshootingPage({ project, page, index }) {
   return <Sheet page={page} label={`${project.title} 문제 해결과 회고`} className={`troubleshooting-sheet case-${project.slug}`}>
     <header className="continuation-header"><p className="eyebrow">PROJECT {String(index + 1).padStart(2, '0')} / {project.title}</p><h2>문제 해결과 회고</h2></header>
     <div className="case-list">{project.cases.map((item, index) => <CaseStudy item={item} index={index} key={item.title} />)}</div>
-    <CaseMeasurements slug={project.slug} /><Outcome project={project} />
+    <CaseMeasurements slug={project.slug} print /><Outcome project={project} />
   </Sheet>
 }
 function SupportingPage({ project, page }) {
@@ -65,7 +65,7 @@ function ResearchExtrasPage({ page }) {
       <p className="support-role"><b>담당 역할</b> {project.role}</p>
       <div className="extra-content"><Gallery project={project} /><div><p>{project.background}</p>{project.contributions.map(item => <p key={item.title}><b>{item.title}</b><br />{item.body}</p>)}</div></div>
       {project.cases.map(item => <dl className="extra-case" key={item.title}><div><dt>문제</dt><dd>{item.before}</dd></div><div><dt>수정</dt><dd>{item.action}</dd></div><div><dt>결과</dt><dd>{item.after}</dd></div></dl>)}
-      <p className="extra-reflection"><b>회고</b> {project.reflection} <span>{project.nextStep}</span></p>
+      <p className="extra-reflection"><b>회고</b> {project.reflection}</p>
     </article>)}
   </Sheet>
 }

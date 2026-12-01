@@ -16,7 +16,8 @@ const evidence = {
     source: '팀 최종 발표 39–42쪽. 생성 시간은 발표에 제시한 버전별 사례 값입니다. 여러 부품의 평균이나 수작업 대비 절감 시간으로 계산하지 않았습니다.',
   },
 }
-export default function CaseMeasurements({slug}) {
+export default function CaseMeasurements({slug, print = false}) {
   const e=evidence[slug]; if(!e)return null
+  if (print && slug === 'cadflow') return <section className="case-measurements"><h3>속도와 별개로 확인한 생성 품질</h3><p><strong>419개 일치 / 17개 불일치</strong>기준 파일과 대조할 수 있었던 436개 항목의 팀 비교 결과. 부품별 합격률이 아니라 핀과 도형 등 개별 항목의 일치 여부.</p><p className="cm-source">팀 최종 발표 39~42쪽. 버전별 시간은 각 버전의 발표 사례이며 수작업 대비 수치가 아님.</p></section>
   return <section className="case-measurements" aria-label="팀 시험 및 비교 결과"><h3>{e.heading}</h3><dl>{e.rows.map(([label,value,detail])=><div key={label}><dt>{label}</dt><dd><strong>{value}</strong><p>{detail}</p></dd></div>)}</dl><p className="cm-source">{e.source}</p></section>
 }

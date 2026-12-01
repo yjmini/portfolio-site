@@ -1,6 +1,6 @@
 const base = 'assets/kinderbot-case/'
 const slug = 'kinderbot'
-const title = 'KinderBot - 유치원 교사 보조 로봇'
+const title = 'KinderBot - 어린이집 교사 보조 로봇'
 const period = '2026년 SSAFY 특화프로젝트'
 const role = 'Isaac Sim 교실과 로봇 환경, 시연 데이터 변환, 교사용 웹 개발'
 const stack = ['Isaac Sim', 'ROS2', 'LeRobot', 'Python', 'React', 'TypeScript']

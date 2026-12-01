@@ -1,4 +1,5 @@
-import { Github, Mail, PanelsTopLeft } from 'lucide-react'
+import { ExternalLink, Github, Mail, PanelsTopLeft } from 'lucide-react'
+import { portfolioUrl } from './attribution'
 import { awards, certifications, profile } from './data'
 import { supportSkills } from './portfolioEditorial'
 import { Sheet, RecognitionList, asset } from './PrintParts'
@@ -37,14 +38,20 @@ export function ProfilePage() {
       <div><p className="eyebrow">Robot software engineer</p><h1>윤정민 <small>Yoon Jeongmin</small></h1><h2>학습한 동작을 실제 로봇에서 구현하는 개발자</h2></div>
       <figure className="vp-cover-figure vp-frame"><img src={asset('assets/vantage/arm-cloud.svg')} alt="SO-101 로봇팔의 3D 메시를 점으로 표현한 일러스트" /></figure>
     </header>
-    <div className="opening-portrait"><img className="vp-portrait" src={asset('assets/profile/yoon-jeongmin.png')} alt="윤정민 프로필" /></div>
+    <div className="opening-portrait"><img className="vp-portrait" src={asset('assets/profile/yoon-jeongmin.png')} alt="윤정민 프로필" />
+      <address className="portrait-links" aria-label="연락처와 프로젝트">
+        <a href={`mailto:${profile.email}`}><Mail size={14} /><b>이메일</b><span>{profile.email}</span></a>
+        <a href={profile.github}><Github size={14} /><b>GitHub</b><span>{profile.github.replace(/^https?:\/\//, '')}</span></a>
+        <a href={`${portfolioUrl}#/projects`}><ExternalLink size={14} /><b>프로젝트 시연</b><span>{portfolioUrl.replace('https://', '')}#/projects</span></a>
+      </address>
+    </div>
     <section className="profile-background"><h3>학력 및 연구 경험</h3>
       <div className="timeline-row"><time>2025.06 - 2025.12</time><div><strong>한국원자력연구원 로봇응용연구실 / 인턴연구원</strong><p>유압 로봇 강화학습, MoveIt 공정 자동화, PyQt5 로봇 제어 UI 개선</p></div></div>
       <div className="timeline-row"><time>2020.03 - 2026.02</time><div><strong>한국기술교육대학교 컴퓨터공학부</strong><p>학사 졸업 / 학점 4.12 / 4.5</p></div></div>
     </section>
     <section className="profile-education"><h3>교육 및 활동</h3>{educationActivities.map(item => <div className="timeline-row" key={item.title}><time>{item.period}</time><div><strong>{item.title}</strong><span className="organizer">{item.organizer}</span><p>{item.detail}</p></div></div>)}</section>
     <section className="profile-awards"><h3>수상</h3><RecognitionList items={printAwards} /></section>
-    <address className="profile-contact"><a href={`mailto:${profile.email}`}><Mail size={14} aria-hidden="true" />{profile.email}</a><a href={profile.github}><Github size={14} aria-hidden="true" />{profile.github.replace(/^https?:\/\//, '')}</a></address>
+
   </Sheet>
 }
 

@@ -1,19 +1,15 @@
 /* Only the two opening sheets; paper geometry stays with the shared Sheet. */
 .opening-profile .opening-portrait {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 5mm;
   margin: 4mm 0;
 }
-.opening-profile .opening-portrait::before,
-.opening-profile .opening-portrait::after {
-  content: '';
-  flex: 1;
-  border-top: .2mm solid var(--line);
-}
+.opening-profile .portrait-links { display: grid; gap: 2mm; font-style: normal; border-left: .25mm solid var(--line); padding-left: 5mm; }
+.opening-profile .portrait-links a { display: grid; grid-template-columns: 4mm 22mm 1fr; gap: 2mm; align-items: center; font-size: 9pt; }
 .opening-profile .opening-portrait .vp-portrait { width: 23mm; height: 29mm; object-fit: contain; }
-.opening-profile .profile-contact { font-style: normal; border: 0; padding-block: 2mm; }
+
 .print-portfolio-page .opening-profile .timeline-row { padding-block: 1.9mm; }
 .print-portfolio-page .opening-profile .profile-awards li { padding-block: 1.8mm; }
 .opening-skills .opening-stack article {
